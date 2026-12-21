@@ -113,6 +113,7 @@ MAPPING_TYPE = [
     "Hike",
     "Ride",
     "Run",
+    "VirtualRun",
     "Trail Run",
     "Swim",
     "RoadTrip",

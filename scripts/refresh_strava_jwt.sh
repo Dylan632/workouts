@@ -16,12 +16,12 @@
 #   STRAVA_JWT=... ./scripts/refresh_strava_jwt.sh
 #
 # Env overrides:
-#   REPO     - the "owner/repo" to update (default: zhaohongxuan/workouts)
+#   REPO     - the "owner/repo" to update (default: Dylan632/workouts)
 #   SECRET   - the secret name (default: STRAVA_JWT)
 
 set -euo pipefail
 
-REPO="${REPO:-zhaohongxuan/workouts}"
+REPO="${REPO:-Dylan632/workouts}"
 SECRET="${SECRET:-STRAVA_JWT}"
 
 # Resolve the token from: $1 arg -> STRAVA_JWT env -> stdin (non-tty) -> prompt

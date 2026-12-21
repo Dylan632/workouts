@@ -24,8 +24,8 @@ import sys
 import time
 import uuid
 
-from config import JSON_FILE, SQL_FILE, start_point, run_map
-from generator.db import init_db, update_or_create_activity
+from config import JSON_FILE, SQL_FILE, TYPE_DICT, start_point, run_map
+from generator.db import Activity, init_db, update_or_create_activity
 from stravaweblib import WebClient
 
 # Nominatim reverse-geocoding (used by update_or_create_activity for
@@ -174,11 +174,42 @@ class WebActivity:
 
 
 def _fmt_local_date(ts):
-    """Unix timestamp -> 'YYYY-MM-DD HH:MM:SS' (local tz)."""
+    """Unix timestamp (already offset to local wall time) -> 'YYYY-MM-DD HH:MM:SS'."""
     if not ts:
         return ""
-    dt = datetime.datetime.fromtimestamp(int(ts))
+    dt = datetime.datetime.fromtimestamp(int(ts), tz=datetime.timezone.utc)
     return dt.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _has_existing_non_strava_match(session, act, window_secs=300):
+    """Skip inserting a Strava duplicate if an equivalent non-Strava activity exists."""
+    if not act.start_date_local:
+        return False
+    try:
+        target_dt = datetime.datetime.strptime(
+            act.start_date_local, "%Y-%m-%d %H:%M:%S"
+        )
+    except ValueError:
+        return False
+    mapped_type = TYPE_DICT.get(act.type, act.type)
+    candidates = session.query(Activity).filter(Activity.type == mapped_type).all()
+    for existing in candidates:
+        if existing.source == "strava":
+            continue
+        try:
+            existing_dt = datetime.datetime.strptime(
+                existing.start_date_local, "%Y-%m-%d %H:%M:%S"
+            )
+        except (TypeError, ValueError):
+            continue
+        if abs((target_dt - existing_dt).total_seconds()) > window_secs:
+            continue
+        if act.distance > 0 and (existing.distance or 0) > 0:
+            ratio = act.distance / existing.distance
+            if ratio < 0.85 or ratio > 1.15:
+                continue
+        return True
+    return False
 
 
 def _fetch_json(client, url, **extra_headers):
@@ -243,6 +274,11 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
 
 def _sync_one(client, session, raw):
     aid = int(raw["id"])
+    preview = WebActivity(raw)
+    if _has_existing_non_strava_match(session, preview):
+        sys.stdout.write("s")
+        sys.stdout.flush()
+        return
     streams = {}
     try:
         streams = _fetch_streams(client, aid)
