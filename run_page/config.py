@@ -126,6 +126,8 @@ MAPPING_TYPE = [
     "WaterSport",
 ]
 
+MIN_WALK_DISTANCE_METERS = 3000
+
 STRAVA_GARMIN_TYPE_DICT = {
     "Hike": "hiking",
     "Run": "running",

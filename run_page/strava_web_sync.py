@@ -24,7 +24,14 @@ import sys
 import time
 import uuid
 
-from config import JSON_FILE, SQL_FILE, TYPE_DICT, start_point, run_map
+from config import (
+    JSON_FILE,
+    MIN_WALK_DISTANCE_METERS,
+    SQL_FILE,
+    TYPE_DICT,
+    run_map,
+    start_point,
+)
 from generator.db import Activity, init_db, update_or_create_activity
 from stravaweblib import WebClient
 
@@ -261,6 +268,11 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
                 # List is newest-first, so once we pass the cutoff the rest are older.
                 return _finalize(session, total_fetched)
             if only_run and raw.get("sport_type") != "Run":
+                continue
+            if (
+                raw.get("sport_type") in ("Walk", "Hike")
+                and float(raw.get("distance_raw") or 0) <= MIN_WALK_DISTANCE_METERS
+            ):
                 continue
             _sync_one(client, session, raw)
             total_fetched += 1
