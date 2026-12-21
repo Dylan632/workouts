@@ -2,6 +2,12 @@ name: Run Data Sync
 
 on:
   workflow_dispatch:
+    inputs:
+      strava_web_days:
+        description: 'Lookback days for strava_web sync (default: 7; use e.g. 3000 for full backfill)'
+        required: false
+        default: '7'
+        type: string
   schedule:
     - cron: '0 18 * * *'
   push:
@@ -145,7 +151,7 @@ jobs:
       - name: Run sync Strava web script
         if: env.RUN_TYPE == 'strava_web'
         run: |
-          python run_page/strava_web_sync.py "${{ secrets.STRAVA_JWT }}" --days "${{ vars.STRAVA_WEB_DAYS || '7' }}"
+          python run_page/strava_web_sync.py "${{ secrets.STRAVA_JWT }}" --days "${{ inputs.strava_web_days || vars.STRAVA_WEB_DAYS || '7' }}"
 
       - name: Run sync Codoon script
         if: env.RUN_TYPE == 'codoon'

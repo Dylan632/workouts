@@ -199,7 +199,11 @@ def _has_existing_non_strava_match(session, act, window_secs=300):
     except ValueError:
         return False
     mapped_type = TYPE_DICT.get(act.type, act.type)
-    candidates = session.query(Activity).filter(Activity.type == mapped_type).all()
+    if mapped_type in ("Run", "VirtualRun"):
+        match_types = ("Run", "VirtualRun")
+    else:
+        match_types = (mapped_type,)
+    candidates = session.query(Activity).filter(Activity.type.in_(match_types)).all()
     for existing in candidates:
         if existing.source == "strava":
             continue
@@ -220,9 +224,16 @@ def _has_existing_non_strava_match(session, act, window_secs=300):
 
 
 def _fetch_json(client, url, **extra_headers):
-    resp = client._session.get(url, headers={**LIST_HEADERS, **extra_headers})
-    resp.raise_for_status()
-    return resp.json()
+    for attempt in range(3):
+        resp = client._session.get(url, headers={**LIST_HEADERS, **extra_headers})
+        if resp.status_code == 429 and attempt < 2:
+            wait_secs = 15 * (attempt + 1)
+            print(f"  rate limited on list page, sleeping {wait_secs}s...")
+            time.sleep(wait_secs)
+            continue
+        resp.raise_for_status()
+        return resp.json()
+    return {}
 
 
 # Headers the per-activity streams endpoint requires (403 without the CSRF token).
@@ -239,9 +250,16 @@ def _fetch_streams(client, aid):
     # x-csrf-token is the value of the authenticity_token param
     if csrf:
         headers["x-csrf-token"] = list(csrf.values())[0]
-    resp = client._session.get(STREAMS_URL.format(aid=aid), headers=headers)
-    resp.raise_for_status()
-    return resp.json()
+    for attempt in range(3):
+        resp = client._session.get(STREAMS_URL.format(aid=aid), headers=headers)
+        if resp.status_code == 429 and attempt < 2:
+            wait_secs = 15 * (attempt + 1)
+            print(f"  rate limited on {aid}, sleeping {wait_secs}s...")
+            time.sleep(wait_secs)
+            continue
+        resp.raise_for_status()
+        return resp.json()
+    return {}
 
 
 def run_strava_web_sync(jwt, days=7, only_run=False):
@@ -251,6 +269,16 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
 
     session = init_db(SQL_FILE)
     cutoff = time.time() - days * 86400
+
+    skip_existing = days > 30
+    existing_strava_ids = set()
+    if skip_existing:
+        existing_strava_ids = {
+            row[0]
+            for row in session.query(Activity.run_id)
+            .filter(Activity.source == "strava")
+            .all()
+        }
 
     # search_session_id: web client needs a fresh one
     sid = str(uuid.uuid4())
@@ -274,23 +302,30 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
                 and float(raw.get("distance_raw") or 0) <= MIN_WALK_DISTANCE_METERS
             ):
                 continue
-            _sync_one(client, session, raw)
+            if skip_existing and int(raw["id"]) in existing_strava_ids:
+                sys.stdout.write(".")
+                sys.stdout.flush()
+                continue
+            _sync_one(client, session, raw, polite_delay=0.5 if skip_existing else 0.0)
             total_fetched += 1
-        if page >= data.get("total", 1) // 20:
+        total = data.get("total", 0)
+        if page * 20 >= total:
             break
         page += 1
-        time.sleep(0.3)  # be gentle with rate limits
+        time.sleep(0.5 if skip_existing else 0.3)  # be gentle with rate limits
 
     return _finalize(session, total_fetched)
 
 
-def _sync_one(client, session, raw):
+def _sync_one(client, session, raw, polite_delay=0.0):
     aid = int(raw["id"])
     preview = WebActivity(raw)
     if _has_existing_non_strava_match(session, preview):
         sys.stdout.write("s")
         sys.stdout.flush()
         return
+    if polite_delay > 0:
+        time.sleep(polite_delay)
     streams = {}
     try:
         streams = _fetch_streams(client, aid)
