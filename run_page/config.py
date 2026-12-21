@@ -72,16 +72,30 @@ def config(*keys):
 
 
 # add more type here
+WORKOUT_RAW_TYPES = (
+    "WeightTraining",
+    "Workout",
+    "Badminton",
+    "StairStepper",
+    "Basketball",
+    "HighIntensityIntervalTraining",
+    "Elliptical",
+)
+
 TYPE_DICT = {
     "running": "Run",
     "RUN": "Run",
     "Run": "Run",
+    "VirtualRun": "VirtualRun",
     "track_running": "Run",
     "trail_running": "Trail Run",
+    "TrailRun": "Trail Run",
     "cycling": "Ride",
     "CYCLING": "Ride",
     "Ride": "Ride",
     "EBikeRide": "Ride",
+    "GravelRide": "Ride",
+    "MountainBikeRide": "Ride",
     "E-Bike": "Ride",
     "road_biking": "Ride",
     "Road Bike": "Ride",
@@ -97,33 +111,26 @@ TYPE_DICT = {
     "swimming": "Swim",
     "Pool Swim": "Swim",
     "Open Water": "Swim",
-    "rowing": "Rowing",
-    "RoadTrip": "RoadTrip",
-    "flight": "Flight",
-    "kayaking": "Kayaking",
-    "Snowboard": "Snowboard",
-    "resort_skiing_snowboarding_ws": "Ski",  # garmin
-    "AlpineSki": "Ski",  # strava
-    "Ski": "Ski",
-    "Ski": "Ski",
+    "WeightTraining": "Workout",
+    "Workout": "Workout",
+    "Badminton": "Workout",
+    "StairStepper": "Workout",
+    "Basketball": "Workout",
+    "HighIntensityIntervalTraining": "Workout",
+    "Elliptical": "Workout",
 }
 
 MAPPING_TYPE = [
-    "Hike",
-    "Walk",
-    "Ride",
     "Run",
     "VirtualRun",
     "Trail Run",
+    "Ride",
+    "VirtualRide",
+    "Indoor Ride",
+    "Walk",
+    "Hike",
     "Swim",
-    "RoadTrip",
-    "Kayaking",
-    "Snowboard",
-    "Ski",
-    "WeightTraining",
     "Workout",
-    "StairStepper",
-    "WaterSport",
 ]
 
 MIN_RUN_DISTANCE_METERS = 1500

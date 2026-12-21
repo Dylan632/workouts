@@ -29,20 +29,14 @@ function typeIcon(type: string): string {
     Hike: '🥾',
     Walk: '🚶',
     Swim: '🏊',
-    WeightTraining: '🏋️',
     Workout: '💪',
-    StairStepper: '🪜',
-    WaterSport: '🏊',
   }
   return icons[type] ?? '📌'
 }
 
 function typeLabel(type: string, locale: string): string {
   const map: Record<string, { zh: string; en: string }> = {
-    WeightTraining: { zh: '力量', en: 'Weights' },
-    Workout:        { zh: '训练', en: 'Workout' },
-    StairStepper:   { zh: '楼梯', en: 'Stairs' },
-    WaterSport:     { zh: '水上', en: 'Water' },
+    Workout: { zh: '训练', en: 'Workout' },
   }
   return map[type]?.[locale as 'zh' | 'en'] ?? type
 }
@@ -56,10 +50,7 @@ function HeaderIcon({ kind }: { kind: 'date' | 'type' | 'name' | 'distance' | 'd
 
 function typeColor(type: string): string {
   const colors: Record<string, string> = {
-    WeightTraining: '#f97316',
-    Workout:        '#c026d3',
-    StairStepper:   '#3b82f6',
-    WaterSport:     '#06b6d4',
+    Workout: '#c026d3',
   }
   return colors[type] ?? 'var(--color-accent)'
 }
@@ -213,8 +204,9 @@ export function ActivityLog({ activities, years, year, setYear, selectedActivity
         ))}
       </div>
 
-      {/* Gym: type filter / Normal: distance filter */}
+      {/* Gym: type filter (only when multiple subtypes exist) / Normal: distance filter */}
       {isGym ? (
+        gymTypes.length > 1 && (
         <div className="flex items-center gap-2 mb-5 flex-wrap">
           <button onClick={() => { setGymTypeFilter('all'); setPage(0) }}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${gymTypeFilter === 'all' ? 'bg-[var(--color-accent)] text-white' : 'bg-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-text)]'}`}
@@ -230,6 +222,7 @@ export function ActivityLog({ activities, years, year, setYear, selectedActivity
             </button>
           ))}
         </div>
+        )
       ) : (
         <div className="flex items-center gap-2 mb-5">
           {([['all', t('all')], ['10', '10km+'], ['20', '20km+'], ['40', '40km+']] as [DistanceFilter, string][]).map(([val, label]) => (

@@ -2288,6 +2288,22 @@
 "streak": 17
 },
 {
+"run_id": 12009907514,
+"name": "Night HIIT",
+"distance": 0.0,
+"moving_time": "0:02:47",
+"type": "Workout",
+"start_date": "2024-07-29T13:03:46+0000",
+"start_date_local": "2024-07-29 21:03:46",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 141.61111111111111,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 17
+},
+{
 "run_id": 12011140109,
 "name": "Night Workout",
 "distance": 0.0,
@@ -2548,7 +2564,7 @@
 "name": "Night Weight Training",
 "distance": 0.0,
 "moving_time": "0:34:10",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-08-05T13:12:47+0000",
 "start_date_local": "2024-08-05 21:12:47",
 "location_country": "",
@@ -2596,7 +2612,7 @@
 "name": "Night Weight Training",
 "distance": 0.0,
 "moving_time": "0:13:20",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-08-06T14:16:23+0000",
 "start_date_local": "2024-08-06 22:16:23",
 "location_country": "",
@@ -2656,6 +2672,22 @@
 "streak": 1
 },
 {
+"run_id": 12144322021,
+"name": "Evening HIIT",
+"distance": 0.0,
+"moving_time": "0:50:45",
+"type": "Workout",
+"start_date": "2024-08-14T10:01:35+0000",
+"start_date_local": "2024-08-14 18:01:35",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 140.29950900163666,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 2
+},
+{
 "run_id": 12145245232,
 "name": "Evening Workout",
 "distance": 0.0,
@@ -2676,7 +2708,7 @@
 "name": "Night Weight Training",
 "distance": 0.0,
 "moving_time": "0:10:46",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-08-15T13:16:31+0000",
 "start_date_local": "2024-08-15 21:16:31",
 "location_country": "",
@@ -2688,11 +2720,27 @@
 "streak": 3
 },
 {
+"run_id": 12161540233,
+"name": "Evening HIIT",
+"distance": 0.0,
+"moving_time": "0:40:54",
+"type": "Workout",
+"start_date": "2024-08-16T10:50:25+0000",
+"start_date_local": "2024-08-16 18:50:25",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 111.73225152129818,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 4
+},
+{
 "run_id": 12162015859,
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:53:36",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-08-16T11:40:26+0000",
 "start_date_local": "2024-08-16 19:40:26",
 "location_country": "",
@@ -2724,7 +2772,7 @@
 "name": "Night Weight Training",
 "distance": 0.0,
 "moving_time": "0:02:44",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-08-16T13:46:34+0000",
 "start_date_local": "2024-08-16 21:46:34",
 "location_country": "",
@@ -2756,7 +2804,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:15:18",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-08-17T12:53:43+0000",
 "start_date_local": "2024-08-17 20:53:43",
 "location_country": "",
@@ -2820,7 +2868,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:10:45",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-09-09T08:40:07+0000",
 "start_date_local": "2024-09-09 16:40:07",
 "location_country": "",
@@ -3460,7 +3508,7 @@
 "name": "Lunch Weight Training",
 "distance": 0.0,
 "moving_time": "0:22:35",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-01T03:52:13+0000",
 "start_date_local": "2024-11-01 11:52:13",
 "location_country": "",
@@ -3764,7 +3812,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:12:11",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-06T12:34:50+0000",
 "start_date_local": "2024-11-06 20:34:50",
 "location_country": "",
@@ -3860,7 +3908,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:39:06",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-08T08:50:09+0000",
 "start_date_local": "2024-11-08 16:50:09",
 "location_country": "",
@@ -3924,7 +3972,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:22:06",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-10T10:34:04+0000",
 "start_date_local": "2024-11-10 18:34:04",
 "location_country": "",
@@ -4036,7 +4084,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:19:30",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-12T11:39:06+0000",
 "start_date_local": "2024-11-12 19:39:06",
 "location_country": "",
@@ -4116,7 +4164,7 @@
 "name": "Night Weight Training",
 "distance": 0.0,
 "moving_time": "0:18:10",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-14T13:19:12+0000",
 "start_date_local": "2024-11-14 21:19:12",
 "location_country": "",
@@ -4222,6 +4270,22 @@
 "elevation_gain": 524.8,
 "source": "strava",
 "streak": 3
+},
+{
+"run_id": 13012732121,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "0:04:46",
+"type": "Workout",
+"start_date": "2024-11-19T10:52:06+0000",
+"start_date_local": "2024-11-19 18:52:06",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 159.67241379310346,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 4
 },
 {
 "run_id": 13012732233,
@@ -4336,6 +4400,22 @@
 "streak": 5
 },
 {
+"run_id": 13012732125,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "0:36:59",
+"type": "Workout",
+"start_date": "2024-11-21T05:27:37+0000",
+"start_date_local": "2024-11-21 13:27:37",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 128.55344418052258,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 6
+},
+{
 "run_id": 13012732174,
 "name": "Night Run",
 "distance": 3197.87,
@@ -4420,7 +4500,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:29:41",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-22T12:52:52+0000",
 "start_date_local": "2024-11-22 20:52:52",
 "location_country": "",
@@ -4484,7 +4564,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:32:07",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-23T12:34:01+0000",
 "start_date_local": "2024-11-23 20:34:01",
 "location_country": "",
@@ -4560,11 +4640,27 @@
 "streak": 8
 },
 {
+"run_id": 13012731523,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "1:12:48",
+"type": "Workout",
+"start_date": "2024-11-24T11:00:43+0000",
+"start_date_local": "2024-11-24 19:00:43",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 122.72897196261682,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 9
+},
+{
 "run_id": 13012731477,
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:34:36",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-24T12:28:33+0000",
 "start_date_local": "2024-11-24 20:28:33",
 "location_country": "",
@@ -4656,11 +4752,27 @@
 "streak": 9
 },
 {
+"run_id": 13012731426,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "1:30:09",
+"type": "Workout",
+"start_date": "2024-11-25T06:10:39+0000",
+"start_date_local": "2024-11-25 14:10:39",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 115.41361256544502,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 10
+},
+{
 "run_id": 13012731380,
 "name": "Night Weight Training",
 "distance": 0.0,
 "moving_time": "0:09:23",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-25T13:19:54+0000",
 "start_date_local": "2024-11-25 21:19:54",
 "location_country": "",
@@ -4852,7 +4964,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:38:50",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2024-11-28T12:43:25+0000",
 "start_date_local": "2024-11-28 20:43:25",
 "location_country": "",
@@ -4894,6 +5006,22 @@
 "elevation_gain": 29.2888,
 "source": "strava",
 "streak": 13
+},
+{
+"run_id": 13012725183,
+"name": "Morning Badminton",
+"distance": 0.0,
+"moving_time": "1:00:32",
+"type": "Workout",
+"start_date": "2024-11-29T02:05:45+0000",
+"start_date_local": "2024-11-29 10:05:45",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 135.14855570839066,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 14
 },
 {
 "run_id": 13012725055,
@@ -5760,6 +5888,38 @@
 "streak": 4
 },
 {
+"run_id": 14161848926,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "1:28:52",
+"type": "Workout",
+"start_date": "2025-03-14T08:20:22+0000",
+"start_date_local": "2025-03-14 16:20:22",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 109.40806754221389,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
+"run_id": 14161849153,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "1:25:25",
+"type": "Workout",
+"start_date": "2025-03-17T08:17:27+0000",
+"start_date_local": "2025-03-17 16:17:27",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 119.18602362204724,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
 "run_id": 14161849447,
 "name": "Night Ride",
 "distance": 12814.7,
@@ -5840,11 +6000,43 @@
 "streak": 4
 },
 {
+"run_id": 14161851687,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "1:34:36",
+"type": "Workout",
+"start_date": "2025-03-20T10:27:29+0000",
+"start_date_local": "2025-03-20 18:27:29",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 135.1362745098039,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 4
+},
+{
+"run_id": 14161851693,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "1:39:14",
+"type": "Workout",
+"start_date": "2025-03-21T08:14:44+0000",
+"start_date_local": "2025-03-21 16:14:44",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 124.42419080068143,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 5
+},
+{
 "run_id": 14161851198,
 "name": "Evening Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:51:13",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-03-27T12:24:19+0000",
 "start_date_local": "2025-03-27 20:24:19",
 "location_country": "",
@@ -5888,6 +6080,22 @@
 "streak": 2
 },
 {
+"run_id": 14161846925,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "1:12:15",
+"type": "Workout",
+"start_date": "2025-03-31T11:12:05+0000",
+"start_date_local": "2025-03-31 19:12:05",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 111.06604866743916,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 2
+},
+{
 "run_id": 14161846924,
 "name": "Night Run",
 "distance": 3152.36,
@@ -5908,7 +6116,7 @@
 "name": "Afternoon Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:30:09",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-04-02T08:20:17+0000",
 "start_date_local": "2025-04-02 16:20:17",
 "location_country": "",
@@ -5950,6 +6158,22 @@
 "elevation_gain": 0.0,
 "source": "Keep",
 "streak": 4
+},
+{
+"run_id": 14161846303,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "1:12:35",
+"type": "Workout",
+"start_date": "2025-04-03T10:16:10+0000",
+"start_date_local": "2025-04-03 18:16:10",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 101.84119677790564,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 5
 },
 {
 "run_id": 14161846347,
@@ -6004,7 +6228,7 @@
 "name": "Morning Weight Training",
 "distance": 0.0,
 "moving_time": "0:10:21",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-04-07T01:49:54+0000",
 "start_date_local": "2025-04-07 09:49:54",
 "location_country": "",
@@ -6100,7 +6324,7 @@
 "name": "Morning Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:20:33",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-04-11T02:20:02+0000",
 "start_date_local": "2025-04-11 10:20:02",
 "location_country": "",
@@ -6116,7 +6340,7 @@
 "name": "Morning Weight Training",
 "distance": 0.0,
 "moving_time": "0:19:21",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-04-11T02:42:59+0000",
 "start_date_local": "2025-04-11 10:42:59",
 "location_country": "",
@@ -6144,6 +6368,22 @@
 "streak": 7
 },
 {
+"run_id": 14161844693,
+"name": "Morning Badminton",
+"distance": 0.0,
+"moving_time": "0:58:26",
+"type": "Workout",
+"start_date": "2025-04-12T02:34:08+0000",
+"start_date_local": "2025-04-12 10:34:08",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 108.95833333333333,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 8
+},
+{
 "run_id": 14163096428,
 "name": "Afternoon Run",
 "distance": 10743.6,
@@ -6157,7 +6397,7 @@
 "average_speed": 2.101643192488263,
 "elevation_gain": 38.8,
 "source": "strava",
-"streak": 1
+"streak": 9
 },
 {
 "run_id": 14165731525,
@@ -6173,14 +6413,14 @@
 "average_speed": 3.0538026819923374,
 "elevation_gain": 14.4,
 "source": "strava",
-"streak": 1
+"streak": 9
 },
 {
 "run_id": 14173596963,
 "name": "Morning Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:30:10",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-04-14T01:52:27+0000",
 "start_date_local": "2025-04-14 09:52:27",
 "location_country": "",
@@ -6189,7 +6429,7 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 2
+"streak": 10
 },
 {
 "run_id": 14173595547,
@@ -6205,7 +6445,7 @@
 "average_speed": 2.3792937853107343,
 "elevation_gain": 30.8,
 "source": "strava",
-"streak": 2
+"streak": 10
 },
 {
 "run_id": 14183002805,
@@ -6221,7 +6461,7 @@
 "average_speed": 2.491138170974155,
 "elevation_gain": 32.6,
 "source": "strava",
-"streak": 3
+"streak": 11
 },
 {
 "run_id": 14192618166,
@@ -6237,7 +6477,7 @@
 "average_speed": 2.645557894736842,
 "elevation_gain": 22.2,
 "source": "strava",
-"streak": 4
+"streak": 12
 },
 {
 "run_id": 14193363024,
@@ -6253,7 +6493,7 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 4
+"streak": 12
 },
 {
 "run_id": 14203830214,
@@ -6269,7 +6509,7 @@
 "average_speed": 2.8176262626262627,
 "elevation_gain": 32.8,
 "source": "strava",
-"streak": 5
+"streak": 13
 },
 {
 "run_id": 14204066159,
@@ -6285,14 +6525,14 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 5
+"streak": 13
 },
 {
 "run_id": 14212774227,
 "name": "Evening Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:39:09",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-04-18T12:15:18+0000",
 "start_date_local": "2025-04-18 20:15:18",
 "location_country": "",
@@ -6301,7 +6541,23 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 6
+"streak": 14
+},
+{
+"run_id": 14212951094,
+"name": "Evening Elliptical",
+"distance": 0.0,
+"moving_time": "0:16:40",
+"type": "Workout",
+"start_date": "2025-04-18T12:55:45+0000",
+"start_date_local": "2025-04-18 20:55:45",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 116.38308457711443,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 14
 },
 {
 "run_id": 14213527771,
@@ -6317,7 +6573,7 @@
 "average_speed": 2.8100814111261876,
 "elevation_gain": 2.2,
 "source": "strava",
-"streak": 6
+"streak": 14
 },
 {
 "run_id": 14213652023,
@@ -6333,7 +6589,7 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 6
+"streak": 14
 },
 {
 "run_id": 14221073137,
@@ -6349,7 +6605,7 @@
 "average_speed": 4.825749090699151,
 "elevation_gain": 375.2,
 "source": "strava",
-"streak": 7
+"streak": 15
 },
 {
 "run_id": 14222783904,
@@ -6365,7 +6621,7 @@
 "average_speed": 2.703379978471475,
 "elevation_gain": 45.8,
 "source": "strava",
-"streak": 7
+"streak": 15
 },
 {
 "run_id": 14223258898,
@@ -6381,7 +6637,7 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 7
+"streak": 15
 },
 {
 "run_id": 14231894859,
@@ -6397,7 +6653,7 @@
 "average_speed": 2.635885293343857,
 "elevation_gain": 66.6,
 "source": "strava",
-"streak": 8
+"streak": 16
 },
 {
 "run_id": 14241781626,
@@ -6413,14 +6669,14 @@
 "average_speed": 1.871980906921241,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 9
+"streak": 17
 },
 {
 "run_id": 14242032577,
 "name": "Evening Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:18:39",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-04-21T12:43:51+0000",
 "start_date_local": "2025-04-21 20:43:51",
 "location_country": "",
@@ -6429,7 +6685,23 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 9
+"streak": 17
+},
+{
+"run_id": 14242690375,
+"name": "Apple Fitness+ HIIT",
+"distance": 0.0,
+"moving_time": "0:20:44",
+"type": "Workout",
+"start_date": "2025-04-21T13:40:10+0000",
+"start_date_local": "2025-04-21 21:40:10",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 147.4980079681275,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 17
 },
 {
 "run_id": 14242763543,
@@ -6445,7 +6717,7 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 9
+"streak": 17
 },
 {
 "run_id": 14252045416,
@@ -6461,7 +6733,23 @@
 "average_speed": 2.442953181272509,
 "elevation_gain": 7.8,
 "source": "strava",
-"streak": 10
+"streak": 18
+},
+{
+"run_id": 14252424099,
+"name": "Apple Fitness+ HIIT",
+"distance": 0.0,
+"moving_time": "0:30:28",
+"type": "Workout",
+"start_date": "2025-04-22T13:53:47+0000",
+"start_date_local": "2025-04-22 21:53:47",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 144.08287292817678,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 18
 },
 {
 "run_id": 14262587458,
@@ -6477,7 +6765,7 @@
 "average_speed": 2.9986989795918366,
 "elevation_gain": 20.6,
 "source": "strava",
-"streak": 11
+"streak": 19
 },
 {
 "run_id": 14262756029,
@@ -6493,7 +6781,23 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 11
+"streak": 19
+},
+{
+"run_id": 14270602900,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "1:46:20",
+"type": "Workout",
+"start_date": "2025-04-24T08:14:16+0000",
+"start_date_local": "2025-04-24 16:14:16",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 100.18635170603675,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 20
 },
 {
 "run_id": 14281301169,
@@ -6509,7 +6813,7 @@
 "average_speed": 2.3656530885446547,
 "elevation_gain": 57.6,
 "source": "strava",
-"streak": 1
+"streak": 21
 },
 {
 "run_id": 14282350248,
@@ -6525,7 +6829,7 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 1
+"streak": 21
 },
 {
 "run_id": 14291801802,
@@ -6541,7 +6845,23 @@
 "average_speed": 3.022556109725686,
 "elevation_gain": 23.2,
 "source": "strava",
-"streak": 2
+"streak": 22
+},
+{
+"run_id": 14292643220,
+"name": "Apple Fitness+ HIIT",
+"distance": 0.0,
+"moving_time": "0:31:20",
+"type": "Workout",
+"start_date": "2025-04-26T14:03:21+0000",
+"start_date_local": "2025-04-26 22:03:21",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 135.67422096317281,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 22
 },
 {
 "run_id": 14311899145,
@@ -6564,7 +6884,7 @@
 "name": "Night Weight Training",
 "distance": 0.0,
 "moving_time": "0:08:02",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-04-29T13:01:20+0000",
 "start_date_local": "2025-04-29 21:01:20",
 "location_country": "",
@@ -6612,7 +6932,7 @@
 "name": "Morning Weight Training",
 "distance": 0.0,
 "moving_time": "0:34:53",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-05-04T02:52:06+0000",
 "start_date_local": "2025-05-04 10:52:06",
 "location_country": "",
@@ -6660,7 +6980,7 @@
 "name": "Lunch Weight Training",
 "distance": 0.0,
 "moving_time": "0:17:39",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-05-06T03:21:19+0000",
 "start_date_local": "2025-05-06 11:21:19",
 "location_country": "",
@@ -6704,6 +7024,22 @@
 "streak": 4
 },
 {
+"run_id": 14423796614,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "1:47:23",
+"type": "Workout",
+"start_date": "2025-05-09T08:14:05+0000",
+"start_date_local": "2025-05-09 16:14:05",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 122.68441660140955,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
 "run_id": 14431283457,
 "name": "Morning Ride",
 "distance": 16558.0,
@@ -6717,7 +7053,7 @@
 "average_speed": 3.2633031139140716,
 "elevation_gain": 190.0,
 "source": "strava",
-"streak": 1
+"streak": 2
 },
 {
 "run_id": 14434863431,
@@ -6733,7 +7069,7 @@
 "average_speed": 2.16561669829222,
 "elevation_gain": 27.6,
 "source": "strava",
-"streak": 1
+"streak": 2
 },
 {
 "run_id": 14456002561,
@@ -6768,6 +7104,22 @@
 "streak": 2
 },
 {
+"run_id": 14475818270,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "1:30:45",
+"type": "Workout",
+"start_date": "2025-05-14T08:14:50+0000",
+"start_date_local": "2025-05-14 16:14:50",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 118.96040609137056,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 3
+},
+{
 "run_id": 14529096073,
 "name": "Evening Run",
 "distance": 6032.15,
@@ -6800,6 +7152,22 @@
 "streak": 3
 },
 {
+"run_id": 14487749497,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "1:44:33",
+"type": "Workout",
+"start_date": "2025-05-15T10:19:53+0000",
+"start_date_local": "2025-05-15 18:19:53",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 120.25309229305424,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 4
+},
+{
 "run_id": 14498841676,
 "name": "Night Run",
 "distance": 2009.06,
@@ -6813,14 +7181,14 @@
 "average_speed": 2.671622340425532,
 "elevation_gain": 8.2,
 "source": "strava",
-"streak": 1
+"streak": 5
 },
 {
 "run_id": 14529095423,
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:36:57",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-05-17T12:35:35+0000",
 "start_date_local": "2025-05-17 20:35:35",
 "location_country": "",
@@ -6829,7 +7197,7 @@
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
-"streak": 2
+"streak": 6
 },
 {
 "run_id": 14529095972,
@@ -6868,7 +7236,7 @@
 "name": "Lunch Weight Training",
 "distance": 0.0,
 "moving_time": "0:57:07",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-05-21T03:11:33+0000",
 "start_date_local": "2025-05-21 11:11:33",
 "location_country": "",
@@ -6900,7 +7268,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:40:11",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-05-22T11:58:25+0000",
 "start_date_local": "2025-05-22 19:58:25",
 "location_country": "",
@@ -6948,7 +7316,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:32:25",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-05-23T12:08:07+0000",
 "start_date_local": "2025-05-23 20:08:07",
 "location_country": "",
@@ -7184,6 +7552,54 @@
 "streak": 3
 },
 {
+"run_id": 14777189380,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "2:04:22",
+"type": "Workout",
+"start_date": "2025-06-12T11:04:51+0000",
+"start_date_local": "2025-06-12 19:04:51",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 131.24779361846572,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
+"run_id": 14797496754,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "2:28:18",
+"type": "Workout",
+"start_date": "2025-06-13T10:42:30+0000",
+"start_date_local": "2025-06-13 18:42:30",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 115.4257053291536,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 2
+},
+{
+"run_id": 14807672621,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "2:36:41",
+"type": "Workout",
+"start_date": "2025-06-15T11:16:37+0000",
+"start_date_local": "2025-06-15 19:16:37",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 124.71826086956521,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
 "run_id": 1750035423000,
 "name": "\u73af\u592a\u6e56\u9a91\u884c",
 "distance": 313498.93,
@@ -7197,7 +7613,7 @@
 "average_speed": 4.3654,
 "elevation_gain": 247.0,
 "source": "GPX",
-"streak": 1
+"streak": 2
 },
 {
 "run_id": 9223370286621759807,
@@ -7374,6 +7790,22 @@
 "elevation_gain": 0.0,
 "source": "strava",
 "streak": 3
+},
+{
+"run_id": 14969383896,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "0:38:12",
+"type": "Workout",
+"start_date": "2025-07-01T05:08:04+0000",
+"start_date_local": "2025-07-01 13:08:04",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 139.7566371681416,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 4
 },
 {
 "run_id": 14972581983,
@@ -7956,7 +8388,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:15:02",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-01T12:29:08+0000",
 "start_date_local": "2025-08-01 20:29:08",
 "location_country": "",
@@ -7972,7 +8404,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:48:14",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-02T06:00:00+0000",
 "start_date_local": "2025-08-02 14:00:00",
 "location_country": "",
@@ -8004,7 +8436,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:44:06",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-06T08:28:59+0000",
 "start_date_local": "2025-08-06 16:28:59",
 "location_country": "",
@@ -8020,7 +8452,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "1:13:31",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-14T06:58:41+0000",
 "start_date_local": "2025-08-14 14:58:41",
 "location_country": "",
@@ -8052,7 +8484,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:19:10",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-15T08:27:07+0000",
 "start_date_local": "2025-08-15 16:27:07",
 "location_country": "",
@@ -8084,7 +8516,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "1:02:56",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-17T07:00:30+0000",
 "start_date_local": "2025-08-17 15:00:30",
 "location_country": "",
@@ -8100,7 +8532,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:24:23",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-18T09:13:18+0000",
 "start_date_local": "2025-08-18 17:13:18",
 "location_country": "",
@@ -8180,7 +8612,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:56:49",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-21T07:13:41+0000",
 "start_date_local": "2025-08-21 15:13:41",
 "location_country": "",
@@ -8228,7 +8660,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:44:39",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-23T08:32:43+0000",
 "start_date_local": "2025-08-23 16:32:43",
 "location_country": "",
@@ -8260,7 +8692,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:40:54",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-24T07:54:11+0000",
 "start_date_local": "2025-08-24 15:54:11",
 "location_country": "",
@@ -8292,7 +8724,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:55:09",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-26T11:52:42+0000",
 "start_date_local": "2025-08-26 19:52:42",
 "location_country": "",
@@ -8372,7 +8804,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "1:04:51",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-08-28T12:03:31+0000",
 "start_date_local": "2025-08-28 20:03:31",
 "location_country": "",
@@ -8404,7 +8836,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:57:29",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-01T09:05:53+0000",
 "start_date_local": "2025-09-01 17:05:53",
 "location_country": "",
@@ -8452,7 +8884,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "1:03:31",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-02T09:02:16+0000",
 "start_date_local": "2025-09-02 17:02:16",
 "location_country": "",
@@ -8516,7 +8948,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "1:04:40",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-04T09:29:11+0000",
 "start_date_local": "2025-09-04 17:29:11",
 "location_country": "",
@@ -8548,7 +8980,7 @@
 "name": "Evening Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:16:09",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-09-05T11:42:16+0000",
 "start_date_local": "2025-09-05 19:42:16",
 "location_country": "",
@@ -8596,7 +9028,7 @@
 "name": "Afternoon Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:23:39",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-09-07T08:53:20+0000",
 "start_date_local": "2025-09-07 16:53:20",
 "location_country": "",
@@ -8628,7 +9060,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "0:58:39",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-08T12:02:33+0000",
 "start_date_local": "2025-09-08 20:02:33",
 "location_country": "",
@@ -8644,7 +9076,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "1:04:19",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-10T12:24:50+0000",
 "start_date_local": "2025-09-10 20:24:50",
 "location_country": "",
@@ -8676,7 +9108,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "1:01:59",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-12T11:59:48+0000",
 "start_date_local": "2025-09-12 19:59:48",
 "location_country": "",
@@ -8720,6 +9152,22 @@
 "streak": 5
 },
 {
+"run_id": 15817359804,
+"name": "Evening Elliptical",
+"distance": 0.0,
+"moving_time": "0:14:24",
+"type": "Workout",
+"start_date": "2025-09-15T10:01:27+0000",
+"start_date_local": "2025-09-15 18:01:27",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 101.15428571428572,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 6
+},
+{
 "run_id": 15825854282,
 "name": "Evening Workout",
 "distance": 0.0,
@@ -8740,7 +9188,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "1:05:22",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-16T09:41:23+0000",
 "start_date_local": "2025-09-16 17:41:23",
 "location_country": "",
@@ -8820,7 +9268,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:58:26",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-18T09:46:56+0000",
 "start_date_local": "2025-09-18 17:46:56",
 "location_country": "",
@@ -8868,7 +9316,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:58:52",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-19T08:57:24+0000",
 "start_date_local": "2025-09-19 16:57:24",
 "location_country": "",
@@ -8960,6 +9408,22 @@
 "streak": 1
 },
 {
+"run_id": 15986316758,
+"name": "Evening Elliptical",
+"distance": 0.0,
+"moving_time": "0:08:28",
+"type": "Workout",
+"start_date": "2025-09-23T10:49:31+0000",
+"start_date_local": "2025-09-23 18:49:31",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 111.11650485436893,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 2
+},
+{
 "run_id": 15908381973,
 "name": "Evening Workout",
 "distance": 0.0,
@@ -9028,7 +9492,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:59:01",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-09-28T09:07:20+0000",
 "start_date_local": "2025-09-28 17:07:20",
 "location_country": "",
@@ -9076,7 +9540,7 @@
 "name": "Evening Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:31:32",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-09-30T11:51:58+0000",
 "start_date_local": "2025-09-30 19:51:58",
 "location_country": "",
@@ -9220,7 +9684,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "1:04:40",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-10-08T10:00:44+0000",
 "start_date_local": "2025-10-08 18:00:44",
 "location_country": "",
@@ -9412,7 +9876,7 @@
 "name": "Evening Weight Training",
 "distance": 0.0,
 "moving_time": "1:00:11",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-10-31T10:03:47+0000",
 "start_date_local": "2025-10-31 18:03:47",
 "location_country": "",
@@ -9488,6 +9952,22 @@
 "streak": 2
 },
 {
+"run_id": 16512927496,
+"name": "Evening Elliptical",
+"distance": 0.0,
+"moving_time": "0:05:41",
+"type": "Workout",
+"start_date": "2025-11-20T10:08:31+0000",
+"start_date_local": "2025-11-20 18:08:31",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 99.71428571428571,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
 "run_id": 16513524522,
 "name": "Evening Workout",
 "distance": 0.0,
@@ -9520,6 +10000,22 @@
 "streak": 2
 },
 {
+"run_id": 16560665158,
+"name": "Evening Elliptical",
+"distance": 0.0,
+"moving_time": "0:20:17",
+"type": "Workout",
+"start_date": "2025-11-25T10:50:18+0000",
+"start_date_local": "2025-11-25 18:50:18",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 123.04471544715447,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
 "run_id": 16560846997,
 "name": "Evening Workout",
 "distance": 0.0,
@@ -9540,7 +10036,7 @@
 "name": "Afternoon Weight Training",
 "distance": 0.0,
 "moving_time": "0:58:06",
-"type": "WeightTraining",
+"type": "Workout",
 "start_date": "2025-11-27T09:32:29+0000",
 "start_date_local": "2025-11-27 17:32:29",
 "location_country": "",
@@ -9572,7 +10068,7 @@
 "name": "Evening Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:13:43",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2025-12-02T10:31:18+0000",
 "start_date_local": "2025-12-02 18:31:18",
 "location_country": "",
@@ -9780,7 +10276,7 @@
 "name": "Evening Stair-Stepper",
 "distance": 0.0,
 "moving_time": "0:09:01",
-"type": "StairStepper",
+"type": "Workout",
 "start_date": "2026-01-05T11:09:09+0000",
 "start_date_local": "2026-01-05 19:09:09",
 "location_country": "",
@@ -9914,6 +10410,22 @@
 "location_country": "",
 "summary_polyline": null,
 "average_heartrate": 97.93406593406593,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
+"run_id": 17225430980,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "0:55:58",
+"type": "Workout",
+"start_date": "2026-01-30T09:08:06+0000",
+"start_date_local": "2026-01-30 17:08:06",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 134.85540334855403,
 "average_speed": 0.0,
 "elevation_gain": 0.0,
 "source": "strava",
@@ -10112,6 +10624,22 @@
 "streak": 1
 },
 {
+"run_id": 18956508995,
+"name": "Evening Basketball",
+"distance": 0.0,
+"moving_time": "0:38:01",
+"type": "Workout",
+"start_date": "2026-06-17T11:03:15+0000",
+"start_date_local": "2026-06-17 19:03:15",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 175.16553287981858,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 2
+},
+{
 "run_id": 18979442522,
 "name": "Morning Workout",
 "distance": 0.0,
@@ -10192,6 +10720,22 @@
 "streak": 1
 },
 {
+"run_id": 19199441373,
+"name": "Evening Basketball",
+"distance": 0.0,
+"moving_time": "0:26:01",
+"type": "Workout",
+"start_date": "2026-07-06T10:44:02+0000",
+"start_date_local": "2026-07-06 18:44:02",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 134.83171521035598,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
 "run_id": 19227507324,
 "name": "Evening Ride",
 "distance": 11176.5,
@@ -10208,6 +10752,22 @@
 "streak": 1
 },
 {
+"run_id": 19242220033,
+"name": "Evening Basketball",
+"distance": 0.0,
+"moving_time": "0:24:11",
+"type": "Workout",
+"start_date": "2026-07-09T12:14:42+0000",
+"start_date_local": "2026-07-09 20:14:42",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 148.4453781512605,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 2
+},
+{
 "run_id": 19255355559,
 "name": "Evening Run",
 "distance": 10063.8,
@@ -10220,6 +10780,54 @@
 "average_heartrate": 139.6374644939453,
 "average_speed": 1.5729603000937793,
 "elevation_gain": 79.4,
+"source": "strava",
+"streak": 3
+},
+{
+"run_id": 19307568038,
+"name": "Evening Basketball",
+"distance": 0.0,
+"moving_time": "0:20:05",
+"type": "Workout",
+"start_date": "2026-07-14T11:00:32+0000",
+"start_date_local": "2026-07-14 19:00:32",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 156.07083333333333,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
+},
+{
+"run_id": 19321598201,
+"name": "Evening Basketball",
+"distance": 0.0,
+"moving_time": "0:37:25",
+"type": "Workout",
+"start_date": "2026-07-15T10:31:22+0000",
+"start_date_local": "2026-07-15 18:31:22",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 135.14593301435406,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 2
+},
+{
+"run_id": 19348917317,
+"name": "Evening Basketball",
+"distance": 0.0,
+"moving_time": "0:45:40",
+"type": "Workout",
+"start_date": "2026-07-17T11:16:35+0000",
+"start_date_local": "2026-07-17 19:16:35",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 148.81852551984878,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
 "source": "strava",
 "streak": 1
 },
@@ -10237,6 +10845,22 @@
 "average_speed": 1.0038577046835895,
 "elevation_gain": 397.2,
 "source": "strava",
+"streak": 2
+},
+{
+"run_id": 19458399143,
+"name": "Afternoon Basketball",
+"distance": 0.0,
+"moving_time": "0:28:01",
+"type": "Workout",
+"start_date": "2026-07-21T09:56:49+0000",
+"start_date_local": "2026-07-21 17:56:49",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 132.13114754098362,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
 "streak": 1
 },
 {
@@ -10252,6 +10876,22 @@
 "average_heartrate": 138.11167256189995,
 "average_speed": 1.706206896551724,
 "elevation_gain": 19.2,
+"source": "strava",
+"streak": 2
+},
+{
+"run_id": 19443042811,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "0:55:49",
+"type": "Workout",
+"start_date": "2026-07-24T09:01:53+0000",
+"start_date_local": "2026-07-24 17:01:53",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 161.95103578154425,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
 "source": "strava",
 "streak": 1
 },
@@ -10269,7 +10909,7 @@
 "average_speed": 4.186283575517393,
 "elevation_gain": 307.2,
 "source": "strava",
-"streak": 1
+"streak": 2
 },
 {
 "run_id": 19485816923,
@@ -10286,6 +10926,22 @@
 "elevation_gain": 40.6,
 "source": "strava",
 "streak": 1
+},
+{
+"run_id": 19497239199,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "1:00:16",
+"type": "Workout",
+"start_date": "2026-07-28T09:02:34+0000",
+"start_date_local": "2026-07-28 17:02:34",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 165.23374827109268,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 2
 },
 {
 "run_id": 19530597136,
@@ -10352,6 +11008,22 @@
 "streak": 4
 },
 {
+"run_id": 19580918803,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "0:49:15",
+"type": "Workout",
+"start_date": "2026-08-03T10:06:20+0000",
+"start_date_local": "2026-08-03 18:06:20",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 161.81932021466906,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 5
+},
+{
 "run_id": 19582668068,
 "name": "Evening Run",
 "distance": 3072.65,
@@ -10366,6 +11038,22 @@
 "elevation_gain": 25.0,
 "source": "strava",
 "streak": 5
+},
+{
+"run_id": 19594620215,
+"name": "Afternoon Badminton",
+"distance": 0.0,
+"moving_time": "0:56:07",
+"type": "Workout",
+"start_date": "2026-08-04T09:04:28+0000",
+"start_date_local": "2026-08-04 17:04:28",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 133.84328358208955,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 6
 },
 {
 "run_id": 19626353802,
@@ -10542,6 +11230,22 @@
 "elevation_gain": 122.2,
 "source": "strava",
 "streak": 2
+},
+{
+"run_id": 19891895815,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "0:58:30",
+"type": "Workout",
+"start_date": "2026-08-25T11:01:51+0000",
+"start_date_local": "2026-08-25 19:01:51",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 126.24364723467862,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
+"source": "strava",
+"streak": 1
 },
 {
 "run_id": 19950205870,
@@ -10876,6 +11580,22 @@
 "average_heartrate": 105.82300884955752,
 "average_speed": 1.2563068783068783,
 "elevation_gain": 26.4,
+"source": "strava",
+"streak": 1
+},
+{
+"run_id": 21034629833,
+"name": "Evening Badminton",
+"distance": 0.0,
+"moving_time": "0:55:03",
+"type": "Workout",
+"start_date": "2026-11-18T12:03:09+0000",
+"start_date_local": "2026-11-18 20:03:09",
+"location_country": "",
+"summary_polyline": "",
+"average_heartrate": 144.89247311827958,
+"average_speed": 0.0,
+"elevation_gain": 0.0,
 "source": "strava",
 "streak": 1
 },

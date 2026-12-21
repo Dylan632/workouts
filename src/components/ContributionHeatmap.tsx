@@ -78,10 +78,7 @@ function typeLabel(type: string, locale: string): string {
     Walk:     { zh: '步行', en: 'Walk' },
     Swim:     { zh: '游泳', en: 'Swim' },
     Training: { zh: '训练', en: 'Training' },
-    WeightTraining: { zh: '力量训练', en: 'Weight Training' },
-    Workout:        { zh: '综合训练', en: 'Workout' },
-    StairStepper:   { zh: '楼梯机',   en: 'Stair Stepper' },
-    WaterSport:     { zh: '水上运动', en: 'Water Sport' },
+    Workout:  { zh: '综合训练', en: 'Workout' },
   }
   return map[type]?.[locale as 'zh' | 'en'] ?? type
 }
@@ -251,10 +248,7 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
   }, [activities, selectedYear, isGym])
 
   const gymTypeColors: Record<string, string> = {
-    WeightTraining: '#f97316',
-    Workout:        '#c026d3',
-    StairStepper:   '#3b82f6',
-    WaterSport:     '#06b6d4',
+    Workout: '#c026d3',
   }
 
   const heatmapTitle = filter === 'Run'  ? (locale === 'zh' ? '跑步热力图' : 'Run Heatmap')
@@ -737,7 +731,7 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
                 <span className="shrink-0">{typeIcon(a.type)}</span>
                 <span className="flex-1 min-w-0 truncate text-[var(--color-text)]">{a.name}</span>
                 <span className="shrink-0 text-[10px] text-[var(--color-muted)] tabular-nums">
-                  {a.type === 'WeightTraining' || a.type === 'Workout' || a.type === 'StairStepper' || a.type === 'WaterSport'
+                  {(WORKOUT_TYPES as string[]).includes(a.type)
                     ? `${Math.round(parseMovingTime(a.moving_time) / 60)}min`
                     : a.distance > 0
                       ? `${(a.distance / 1000).toFixed(1)} km`

@@ -33,6 +33,7 @@ from config import (
     MIN_WALK_DISTANCE_METERS,
     SQL_FILE,
     TYPE_DICT,
+    WORKOUT_RAW_TYPES,
     run_map,
     start_point,
 )
@@ -68,6 +69,17 @@ RIDE_SPORT_TYPES = (
     "GravelRide",
     "MountainBikeRide",
     "VirtualRide",
+)
+WALK_SPORT_TYPES = ("Walk",)
+HIKE_SPORT_TYPES = ("Hike",)
+SWIM_SPORT_TYPES = ("Swim",)
+ALLOWED_SPORT_TYPES = (
+    RUN_SPORT_TYPES
+    + RIDE_SPORT_TYPES
+    + WALK_SPORT_TYPES
+    + HIKE_SPORT_TYPES
+    + SWIM_SPORT_TYPES
+    + WORKOUT_RAW_TYPES
 )
 
 
@@ -152,9 +164,10 @@ class WebActivity:
     def __init__(self, raw, streams=None):
         self.id = int(raw["id"])
         self.name = raw.get("name", "")
-        self.type = (
+        raw_type = (
             raw.get("sport_type") or raw.get("activity_type_display_name") or "Workout"
         )
+        self.type = "Workout" if raw_type in WORKOUT_RAW_TYPES else raw_type
         # subtype mirrors type (some generators/db layers read it, e.g. running_page)
         self.subtype = self.type
         # distance in meters
@@ -358,6 +371,8 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
             if only_run and raw.get("sport_type") != "Run":
                 continue
             sport_type = raw.get("sport_type")
+            if sport_type not in ALLOWED_SPORT_TYPES:
+                continue
             distance_raw = float(raw.get("distance_raw") or 0)
             if (
                 sport_type in RUN_SPORT_TYPES

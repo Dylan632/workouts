@@ -46,8 +46,8 @@ function sportIcon(type: string) {
   if (type === 'Ride') return Bike
   if (type === 'Hike') return Mountain
   if (type === 'Walk') return PersonStanding
-  if (type === 'Swim' || type === 'WaterSport') return Waves
-  return Dumbbell // WeightTraining / Workout / StairStepper / gym
+  if (type === 'Swim') return Waves
+  return Dumbbell // Workout / gym
 }
 
 // Icon for a sport type (used for indoor / no-GPS activity days).
@@ -63,10 +63,7 @@ function typeLabel(type: string, locale: string): string {
     Hike: { zh: '徒步', en: 'Hike' },
     Walk: { zh: '步行', en: 'Walk' },
     Swim: { zh: '游泳', en: 'Swim' },
-    WeightTraining: { zh: '力量训练', en: 'Weight Training' },
     Workout: { zh: '综合训练', en: 'Workout' },
-    StairStepper: { zh: '楼梯机', en: 'Stair Stepper' },
-    WaterSport: { zh: '水上运动', en: 'Water Sport' },
   }
   return map[type]?.[locale as 'zh' | 'en'] ?? type
 }
