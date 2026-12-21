@@ -48,7 +48,7 @@ function fmtDate(a: Activity, locale: string): string {
 }
 
 function typeIcon(type: string): string {
-  const icons: Record<string, string> = { Run: '🏃', Ride: '🚴', Hike: '🥾', Swim: '🏊' }
+  const icons: Record<string, string> = { Run: '🏃', Ride: '🚴', Hike: '🥾', Walk: '🚶', Swim: '🏊' }
   return icons[type] ?? '📌'
 }
 

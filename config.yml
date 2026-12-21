@@ -42,6 +42,12 @@ goals:
     weekly: 6
     unit: distance
 
+  Walk:
+    yearly: 300
+    monthly: 25
+    weekly: 6
+    unit: distance
+
   Swim:
     yearly: 100
     monthly: 10

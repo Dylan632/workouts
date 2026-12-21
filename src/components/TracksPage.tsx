@@ -10,7 +10,7 @@ import { BrandingBar } from './BrandingBar'
 import { HighlightActivities } from './HighlightActivities'
 import { MAPBOX_TOKEN } from '../config'
 
-type SportType = 'Run' | 'Ride' | 'Hike' | 'Swim'
+type SportType = 'Run' | 'Ride' | 'Hike' | 'Walk' | 'Swim'
 
 interface TracksPageProps {
   activities: Activity[]
@@ -102,7 +102,7 @@ function TrackMap({ activity, activities, dark }: {
     if (!features.length) return
     m.addSource('all-routes', { type: 'geojson', data: { type: 'FeatureCollection', features } })
     m.addLayer({ id: 'all-routes', type: 'line', source: 'all-routes', paint: {
-      'line-color': ['match', ['get', 'type'], 'Run', '#f97316', 'Ride', '#3b82f6', 'Hike', '#22c55e', 'Swim', '#06b6d4', '#a855f7'],
+      'line-color': ['match', ['get', 'type'], 'Run', '#f97316', 'Ride', '#3b82f6', 'Hike', '#22c55e', 'Walk', '#14b8a6', 'Swim', '#06b6d4', '#a855f7'],
       'line-width': 1.2, 'line-opacity': 0.5,
     }})
     const allCoords = features.flatMap(f => f.geometry.coordinates as [number, number][])
@@ -153,6 +153,7 @@ function getColor(a: Activity): string {
   if (a.type === 'Run') { const km = a.distance / 1000; return km >= 40 ? '#ef4444' : km >= 20 ? '#f97316' : '#f97316' }
   if (a.type === 'Ride') return '#3b82f6'
   if (a.type === 'Hike') return '#22c55e'
+  if (a.type === 'Walk') return '#14b8a6'
   if (a.type === 'Swim') return '#06b6d4'
   return '#a855f7'
 }
@@ -467,6 +468,7 @@ export function TracksPage({ activities, filter, onBack, onSelectActivity }: Tra
               </> : null}
               {(filter === 'all' || filter === 'Ride') && hasSport('Ride') && <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-0.5 bg-[#3b82f6] rounded" />{locale === 'zh' ? '骑行' : 'Ride'}</span>}
               {(filter === 'all' || filter === 'Hike') && hasSport('Hike') && <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-0.5 bg-[#22c55e] rounded" />{locale === 'zh' ? '徒步' : 'Hike'}</span>}
+              {(filter === 'all' || filter === 'Walk') && hasSport('Walk') && <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-0.5 bg-[#14b8a6] rounded" />{locale === 'zh' ? '步行' : 'Walk'}</span>}
               {(filter === 'all' || filter === 'Swim') && hasSport('Swim') && <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-0.5 bg-[#06b6d4] rounded" />{locale === 'zh' ? '游泳' : 'Swim'}</span>}
               <div className="ml-auto flex items-center gap-1">
                 <span>{clusteredTracks.length} {locale === 'zh' ? '条路线' : 'routes'}</span>

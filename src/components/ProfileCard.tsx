@@ -261,7 +261,7 @@ export function ProfileCard({ activities, filter = 'all' }: ProfileCardProps) {
             </div>
           </div>
           <p className="text-sm font-medium">
-            {latest.type === 'Run' ? '🏃 ' : latest.type === 'Ride' ? '🚴 ' : '🏋️ '}
+            {latest.type === 'Run' ? '🏃 ' : latest.type === 'Ride' ? '🚴 ' : latest.type === 'Hike' ? '🥾 ' : latest.type === 'Walk' ? '🚶 ' : '🏋️ '}
             {latest.name || (latest.type === 'Run' ? 'Run' : 'Ride')}
             <span className="text-[var(--color-muted)] font-normal"> · {formatDistance(latest.distance)} km · {formatDate(latest.start_date_local)}</span>
           </p>

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { LogOut, Footprints, Bike, Mountain, Waves, LayoutGrid, Dumbbell, Filter } from 'lucide-react'
+import { LogOut, Footprints, Bike, Mountain, PersonStanding, Waves, LayoutGrid, Dumbbell, Filter } from 'lucide-react'
 import type { SportFilter, Activity } from '../types'
 import { WORKOUT_TYPES } from '../types'
 import { useLocale } from '../hooks/useLocale'
@@ -218,6 +218,7 @@ export function Header({ typeFilters, setTypeFilters, dark, toggleTheme, activit
     { label: t('run'), value: 'Run', icon: Footprints, color: '#f97316' },
     { label: t('ride'), value: 'Ride', icon: Bike, color: '#3b82f6' },
     { label: t('hike'), value: 'Hike', icon: Mountain, color: '#22c55e' },
+    { label: t('walk'), value: 'Walk', icon: PersonStanding, color: '#14b8a6' },
     { label: t('swim'), value: 'Swim', icon: Waves, color: '#06b6d4' },
     { label: t('gym'), value: 'Gym', icon: Dumbbell, color: '#c026d3' },
   ]

@@ -4,7 +4,11 @@ import sys
 
 import arrow
 import stravalib
-from config import MAPPING_TYPE, MIN_WALK_DISTANCE_METERS
+from config import (
+    MAPPING_TYPE,
+    MIN_RIDE_DISTANCE_METERS,
+    MIN_WALK_DISTANCE_METERS,
+)
 from gpxtrackposter import track_loader
 from sqlalchemy import func
 
@@ -236,8 +240,13 @@ class Generator:
         last_date = None
         for activity in activities:
             if (
-                activity.type in ("Hike", "Walk")
+                activity.type == "Walk"
                 and (activity.distance or 0) <= MIN_WALK_DISTANCE_METERS
+            ):
+                continue
+            if (
+                activity.type in ("Ride", "VirtualRide", "Indoor Ride")
+                and (activity.distance or 0) < MIN_RIDE_DISTANCE_METERS
             ):
                 continue
             # Determine running streak.

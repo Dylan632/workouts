@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import * as polyline from '@mapbox/polyline'
-import { Footprints, Bike, Mountain, Waves, Dumbbell } from 'lucide-react'
+import { Footprints, Bike, Mountain, PersonStanding, Waves, Dumbbell } from 'lucide-react'
 import type { Activity } from '../types'
 import { formatDistance, formatDuration, formatPace } from '../hooks/useActivities'
 import { useLocale } from '../hooks/useLocale'
@@ -34,6 +34,7 @@ function trackColor(type: string): string {
   if (type === 'Run') return '#f97316'
   if (type === 'Ride') return '#3b82f6'
   if (type === 'Hike') return '#22c55e'
+  if (type === 'Walk') return '#14b8a6'
   if (type === 'Swim') return '#06b6d4'
   // Gym (all workout sub-types) uses the gym accent color.
   return '#c026d3'
@@ -44,6 +45,7 @@ function sportIcon(type: string) {
   if (type === 'Run') return Footprints
   if (type === 'Ride') return Bike
   if (type === 'Hike') return Mountain
+  if (type === 'Walk') return PersonStanding
   if (type === 'Swim' || type === 'WaterSport') return Waves
   return Dumbbell // WeightTraining / Workout / StairStepper / gym
 }
@@ -59,6 +61,7 @@ function typeLabel(type: string, locale: string): string {
     Run: { zh: '跑步', en: 'Run' },
     Ride: { zh: '骑行', en: 'Ride' },
     Hike: { zh: '徒步', en: 'Hike' },
+    Walk: { zh: '步行', en: 'Walk' },
     Swim: { zh: '游泳', en: 'Swim' },
     WeightTraining: { zh: '力量训练', en: 'Weight Training' },
     Workout: { zh: '综合训练', en: 'Workout' },

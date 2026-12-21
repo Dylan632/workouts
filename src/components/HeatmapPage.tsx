@@ -20,6 +20,7 @@ function getColor(distance: number, max: number, filter: SportFilter): string {
     Run:  ['#431407', '#c2410c', '#f97316', '#fb923c', '#fed7aa'],
     Ride: ['#1e3a5f', '#1d4ed8', '#3b82f6', '#60a5fa', '#bfdbfe'],
     Hike: ['#14532d', '#15803d', '#22c55e', '#4ade80', '#bbf7d0'],
+    Walk: ['#134e4a', '#0f766e', '#14b8a6', '#2dd4bf', '#99f6e4'],
     Gym:  ['#4a1942', '#86198f', '#c026d3', '#d946ef', '#f5d0fe'],
   }
   return colors[filter]?.[4 - level] || colors.all[0]

@@ -26,6 +26,7 @@ import uuid
 
 from config import (
     JSON_FILE,
+    MIN_RIDE_DISTANCE_METERS,
     MIN_WALK_DISTANCE_METERS,
     SQL_FILE,
     TYPE_DICT,
@@ -57,6 +58,13 @@ LIST_HEADERS = {
     "accept": "text/javascript, application/javascript, application/ecmascript, application/x-ecmascript",
     "x-requested-with": "XMLHttpRequest",
 }
+RIDE_SPORT_TYPES = (
+    "Ride",
+    "EBikeRide",
+    "GravelRide",
+    "MountainBikeRide",
+    "VirtualRide",
+)
 
 
 def jwt_expiry(jwt):
@@ -297,9 +305,13 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
                 return _finalize(session, total_fetched)
             if only_run and raw.get("sport_type") != "Run":
                 continue
+            sport_type = raw.get("sport_type")
+            distance_raw = float(raw.get("distance_raw") or 0)
+            if sport_type == "Walk" and distance_raw <= MIN_WALK_DISTANCE_METERS:
+                continue
             if (
-                raw.get("sport_type") in ("Walk", "Hike")
-                and float(raw.get("distance_raw") or 0) <= MIN_WALK_DISTANCE_METERS
+                sport_type in RIDE_SPORT_TYPES
+                and distance_raw < MIN_RIDE_DISTANCE_METERS
             ):
                 continue
             if skip_existing and int(raw["id"]) in existing_strava_ids:

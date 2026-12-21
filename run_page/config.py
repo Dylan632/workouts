@@ -39,9 +39,9 @@ TYPE_DICT = {
     "CYCLING": "Ride",
     "Ride": "Ride",
     "indoor_cycling": "Indoor Ride",
-    "walking": "Hike",
+    "walking": "Walk",
     "hiking": "Hike",
-    "Walk": "Hike",
+    "Walk": "Walk",
     "Hike": "Hike",
     "Swim": "Swim",
     "rowing": "Rowing",
@@ -89,10 +89,9 @@ TYPE_DICT = {
     "VirtualRide": "VirtualRide",
     "indoor_cycling": "Indoor Ride",
     "Indoor Bike ": "Indoor Ride",
-    "walking": "Hike",
-    "Walk": "Hike",
+    "walking": "Walk",
+    "Walk": "Walk",
     "hiking": "Hike",
-    "Walk": "Hike",
     "Hike": "Hike",
     "Swim": "Swim",
     "swimming": "Swim",
@@ -111,6 +110,7 @@ TYPE_DICT = {
 
 MAPPING_TYPE = [
     "Hike",
+    "Walk",
     "Ride",
     "Run",
     "VirtualRun",
@@ -127,6 +127,7 @@ MAPPING_TYPE = [
 ]
 
 MIN_WALK_DISTANCE_METERS = 3000
+MIN_RIDE_DISTANCE_METERS = 10000
 
 STRAVA_GARMIN_TYPE_DICT = {
     "Hike": "hiking",

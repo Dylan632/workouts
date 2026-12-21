@@ -27,6 +27,7 @@ function typeIcon(type: string): string {
     Run: '🏃',
     Ride: '🚴',
     Hike: '🥾',
+    Walk: '🚶',
     Swim: '🏊',
     WeightTraining: '🏋️',
     Workout: '💪',
@@ -68,6 +69,7 @@ function trackColor(type: string): string {
   if (type === 'Run') return '#f97316'
   if (type === 'Ride') return '#3b82f6'
   if (type === 'Hike') return '#22c55e'
+  if (type === 'Walk') return '#14b8a6'
   if (type === 'Swim') return '#06b6d4'
   return 'var(--color-accent)'
 }
@@ -158,6 +160,7 @@ export function ActivityLog({ activities, years, year, setYear, selectedActivity
   const logTitle = filter === 'Run'  ? (locale === 'zh' ? '跑步记录' : 'Run Log')
     : filter === 'Ride' ? (locale === 'zh' ? '骑行记录' : 'Ride Log')
     : filter === 'Hike' ? (locale === 'zh' ? '徒步记录' : 'Hike Log')
+    : filter === 'Walk' ? (locale === 'zh' ? '步行记录' : 'Walk Log')
     : filter === 'Swim' ? (locale === 'zh' ? '游泳记录' : 'Swim Log')
     : filter === 'Gym'  ? (locale === 'zh' ? '健身记录' : 'Gym Log')
     : t('activityLog')

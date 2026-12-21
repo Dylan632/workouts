@@ -60,7 +60,7 @@ export function RouteMap({ activities, selectedActivity, dark, onClearSelection 
         type: 'line',
         source: 'selected',
         paint: {
-          'line-color': selected.type === 'Run' ? '#f97316' : '#3b82f6',
+          'line-color': selected.type === 'Run' ? '#f97316' : selected.type === 'Ride' ? '#3b82f6' : selected.type === 'Hike' ? '#22c55e' : selected.type === 'Walk' ? '#14b8a6' : '#a855f7',
           'line-width': 3,
           'line-opacity': 0.9,
         },
@@ -109,6 +109,9 @@ export function RouteMap({ activities, selectedActivity, dark, onClearSelection 
           ['get', 'type'],
           'Run', '#f97316',
           'Ride', '#3b82f6',
+          'Hike', '#22c55e',
+          'Walk', '#14b8a6',
+          'Swim', '#06b6d4',
           '#a855f7',
         ],
         'line-width': 1.5,
