@@ -233,12 +233,17 @@ def _has_existing_non_strava_match(session, act, window_secs=300):
     return False
 
 
+TRANSIENT_HTTP_CODES = (429, 500, 502, 503, 504)
+
+
 def _fetch_json(client, url, **extra_headers):
-    for attempt in range(3):
+    for attempt in range(5):
         resp = client._session.get(url, headers={**LIST_HEADERS, **extra_headers})
-        if resp.status_code == 429 and attempt < 2:
-            wait_secs = 15 * (attempt + 1)
-            print(f"  rate limited on list page, sleeping {wait_secs}s...")
+        if resp.status_code in TRANSIENT_HTTP_CODES and attempt < 4:
+            wait_secs = (
+                15 * (attempt + 1) if resp.status_code == 429 else 3 * (attempt + 1)
+            )
+            print(f"  HTTP {resp.status_code} on list page, retrying in {wait_secs}s...")
             time.sleep(wait_secs)
             continue
         resp.raise_for_status()
@@ -260,11 +265,13 @@ def _fetch_streams(client, aid):
     # x-csrf-token is the value of the authenticity_token param
     if csrf:
         headers["x-csrf-token"] = list(csrf.values())[0]
-    for attempt in range(3):
+    for attempt in range(4):
         resp = client._session.get(STREAMS_URL.format(aid=aid), headers=headers)
-        if resp.status_code == 429 and attempt < 2:
-            wait_secs = 15 * (attempt + 1)
-            print(f"  rate limited on {aid}, sleeping {wait_secs}s...")
+        if resp.status_code in TRANSIENT_HTTP_CODES and attempt < 3:
+            wait_secs = (
+                15 * (attempt + 1) if resp.status_code == 429 else 3 * (attempt + 1)
+            )
+            print(f"  HTTP {resp.status_code} on {aid}, retrying in {wait_secs}s...")
             time.sleep(wait_secs)
             continue
         resp.raise_for_status()
@@ -331,7 +338,7 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
         if page * 20 >= total:
             break
         page += 1
-        time.sleep(0.5 if skip_existing else 0.3)  # be gentle with rate limits
+        time.sleep(1.0 if skip_existing else 0.3)  # be gentle with rate limits
 
     return _finalize(session, total_fetched)
 
