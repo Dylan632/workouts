@@ -7,6 +7,7 @@ import stravalib
 from config import (
     MAPPING_TYPE,
     MIN_RIDE_DISTANCE_METERS,
+    MIN_RUN_DISTANCE_METERS,
     MIN_WALK_DISTANCE_METERS,
 )
 from gpxtrackposter import track_loader
@@ -239,6 +240,11 @@ class Generator:
         streak = 0
         last_date = None
         for activity in activities:
+            if (
+                activity.type in ("Run", "VirtualRun", "Trail Run")
+                and (activity.distance or 0) <= MIN_RUN_DISTANCE_METERS
+            ):
+                continue
             if (
                 activity.type == "Walk"
                 and (activity.distance or 0) <= MIN_WALK_DISTANCE_METERS

@@ -27,6 +27,7 @@ import uuid
 from config import (
     JSON_FILE,
     MIN_RIDE_DISTANCE_METERS,
+    MIN_RUN_DISTANCE_METERS,
     MIN_WALK_DISTANCE_METERS,
     SQL_FILE,
     TYPE_DICT,
@@ -58,6 +59,7 @@ LIST_HEADERS = {
     "accept": "text/javascript, application/javascript, application/ecmascript, application/x-ecmascript",
     "x-requested-with": "XMLHttpRequest",
 }
+RUN_SPORT_TYPES = ("Run", "VirtualRun", "TrailRun")
 RIDE_SPORT_TYPES = (
     "Ride",
     "EBikeRide",
@@ -307,6 +309,11 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
                 continue
             sport_type = raw.get("sport_type")
             distance_raw = float(raw.get("distance_raw") or 0)
+            if (
+                sport_type in RUN_SPORT_TYPES
+                and distance_raw <= MIN_RUN_DISTANCE_METERS
+            ):
+                continue
             if sport_type == "Walk" and distance_raw <= MIN_WALK_DISTANCE_METERS:
                 continue
             if (
