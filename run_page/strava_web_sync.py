@@ -24,6 +24,8 @@ import sys
 import time
 import uuid
 
+import requests
+
 from config import (
     JSON_FILE,
     MIN_RIDE_DISTANCE_METERS,
@@ -198,16 +200,16 @@ def _fmt_local_date(ts):
     return dt.strftime("%Y-%m-%d %H:%M:%S")
 
 
-def _has_existing_non_strava_match(session, act, window_secs=300):
-    """Skip inserting a Strava duplicate if an equivalent non-Strava activity exists."""
+def _find_existing_non_strava_match(session, act, window_secs=300):
+    """Return an equivalent non-Strava Activity if one exists, else None."""
     if not act.start_date_local:
-        return False
+        return None
     try:
         target_dt = datetime.datetime.strptime(
             act.start_date_local, "%Y-%m-%d %H:%M:%S"
         )
     except ValueError:
-        return False
+        return None
     mapped_type = TYPE_DICT.get(act.type, act.type)
     if mapped_type in ("Run", "VirtualRun"):
         match_types = ("Run", "VirtualRun")
@@ -229,21 +231,36 @@ def _has_existing_non_strava_match(session, act, window_secs=300):
             ratio = act.distance / existing.distance
             if ratio < 0.85 or ratio > 1.15:
                 continue
-        return True
-    return False
+        return existing
+    return None
 
 
 TRANSIENT_HTTP_CODES = (429, 500, 502, 503, 504)
+GPS_SPORT_TYPES = ("Run", "VirtualRun", "Trail Run", "Ride", "Hike", "Walk", "Swim")
 
 
 def _fetch_json(client, url, **extra_headers):
     for attempt in range(5):
-        resp = client._session.get(url, headers={**LIST_HEADERS, **extra_headers})
+        try:
+            resp = client._session.get(
+                url, headers={**LIST_HEADERS, **extra_headers}, timeout=30
+            )
+        except requests.RequestException as e:
+            if attempt < 4:
+                wait_secs = 3 * (attempt + 1)
+                print(
+                    f"  network error on list page ({e}), retrying in {wait_secs}s..."
+                )
+                time.sleep(wait_secs)
+                continue
+            raise
         if resp.status_code in TRANSIENT_HTTP_CODES and attempt < 4:
             wait_secs = (
                 15 * (attempt + 1) if resp.status_code == 429 else 3 * (attempt + 1)
             )
-            print(f"  HTTP {resp.status_code} on list page, retrying in {wait_secs}s...")
+            print(
+                f"  HTTP {resp.status_code} on list page, retrying in {wait_secs}s..."
+            )
             time.sleep(wait_secs)
             continue
         resp.raise_for_status()
@@ -265,18 +282,35 @@ def _fetch_streams(client, aid):
     # x-csrf-token is the value of the authenticity_token param
     if csrf:
         headers["x-csrf-token"] = list(csrf.values())[0]
-    for attempt in range(4):
-        resp = client._session.get(STREAMS_URL.format(aid=aid), headers=headers)
-        if resp.status_code in TRANSIENT_HTTP_CODES and attempt < 3:
+    for attempt in range(5):
+        try:
+            resp = client._session.get(
+                STREAMS_URL.format(aid=aid), headers=headers, timeout=30
+            )
+        except requests.RequestException as e:
+            if attempt < 4:
+                wait_secs = 3 * (attempt + 1)
+                print(f"  network error on {aid} ({e}), retrying in {wait_secs}s...")
+                time.sleep(wait_secs)
+                continue
+            print(f"  streams fail {aid}: {e}")
+            return {}, False
+        if resp.status_code == 404:
+            return {}, True
+        if resp.status_code in TRANSIENT_HTTP_CODES and attempt < 4:
             wait_secs = (
                 15 * (attempt + 1) if resp.status_code == 429 else 3 * (attempt + 1)
             )
             print(f"  HTTP {resp.status_code} on {aid}, retrying in {wait_secs}s...")
             time.sleep(wait_secs)
             continue
-        resp.raise_for_status()
-        return resp.json()
-    return {}
+        try:
+            resp.raise_for_status()
+            return resp.json(), True
+        except Exception as e:
+            print(f"  streams fail {aid}: {e}")
+            return {}, False
+    return {}, False
 
 
 def run_strava_web_sync(jwt, days=7, only_run=False):
@@ -290,12 +324,21 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
     skip_existing = days > 30
     existing_strava_ids = set()
     if skip_existing:
-        existing_strava_ids = {
-            row[0]
-            for row in session.query(Activity.run_id)
+        for row in (
+            session.query(
+                Activity.run_id,
+                Activity.type,
+                Activity.distance,
+                Activity.summary_polyline,
+            )
             .filter(Activity.source == "strava")
             .all()
-        }
+        ):
+            rid, act_type, dist, poly = row
+            has_track = len(poly or "") > 20
+            needs_gps = act_type in GPS_SPORT_TYPES and (dist or 0) > 0
+            if has_track or not needs_gps:
+                existing_strava_ids.add(rid)
 
     # search_session_id: web client needs a fresh one
     sid = str(uuid.uuid4())
@@ -346,18 +389,33 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
 def _sync_one(client, session, raw, polite_delay=0.0):
     aid = int(raw["id"])
     preview = WebActivity(raw)
-    if _has_existing_non_strava_match(session, preview):
+    existing = _find_existing_non_strava_match(session, preview)
+    if existing is not None and existing.source != "Keep":
         sys.stdout.write("s")
         sys.stdout.flush()
         return
     if polite_delay > 0:
         time.sleep(polite_delay)
-    streams = {}
-    try:
-        streams = _fetch_streams(client, aid)
-    except Exception as e:
-        print(f"  streams fail {aid}: {e}")
+    streams, streams_ok = _fetch_streams(client, aid)
+    if not streams_ok:
+        sys.stdout.write("x")
+        sys.stdout.flush()
+        return
     act = WebActivity(raw, streams)
+    if existing is not None:
+        keep_has_track = len(existing.summary_polyline or "") > 20
+        strava_has_track = len(act.summary_polyline or "") > 20
+        if keep_has_track and not strava_has_track:
+            sys.stdout.write("k")
+            sys.stdout.flush()
+            return
+        session.delete(existing)
+        session.flush()
+        update_or_create_activity(session, act)
+        session.commit()
+        sys.stdout.write("R")
+        sys.stdout.flush()
+        return
     created = update_or_create_activity(session, act)
     session.commit()
     sys.stdout.write("+" if created else ".")
