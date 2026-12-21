@@ -3,9 +3,8 @@ import mapboxgl from 'mapbox-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import * as polyline from '@mapbox/polyline'
 import type { Activity } from '../types'
-
-const MAPBOX_TOKEN =
-  'pk.eyJ1IjoiYmVuLTI5IiwiYSI6ImNrZ3Q4Ym9mMDBqMGYyeXFvODV2dWl6YzQifQ.gSKoWF-fMjhzU67TuDezJQ'
+import { MAPBOX_TOKEN } from '../config'
+import { useLocale } from '../hooks/useLocale'
 
 interface RouteMapProps {
   activities: Activity[]
@@ -15,66 +14,39 @@ interface RouteMapProps {
 }
 
 export function RouteMap({ activities, selectedActivity, dark, onClearSelection }: RouteMapProps) {
+  const { locale } = useLocale()
   const mapContainer = useRef<HTMLDivElement>(null)
   const map = useRef<mapboxgl.Map | null>(null)
+  const mapReady = useRef(false)
+  const activitiesRef = useRef(activities)
+  const selectedRef = useRef(selectedActivity)
+
+  activitiesRef.current = activities
+  selectedRef.current = selectedActivity
 
   const style = dark !== false
     ? 'mapbox://styles/mapbox/dark-v11'
     : 'mapbox://styles/mapbox/light-v11'
 
-  useEffect(() => {
-    if (!mapContainer.current) return
+  const updateRoutes = useRef(() => {
+    const m = map.current
+    if (!m || !mapReady.current) return
 
-    if (map.current) {
-      map.current.setStyle(style)
-      return
-    }
+    if (m.getLayer('routes')) m.removeLayer('routes')
+    if (m.getSource('routes')) m.removeSource('routes')
+    if (m.getLayer('selected')) m.removeLayer('selected')
+    if (m.getSource('selected')) m.removeSource('selected')
 
-    mapboxgl.accessToken = MAPBOX_TOKEN
-    map.current = new mapboxgl.Map({
-      container: mapContainer.current,
-      style,
-      center: [121.4, 31.2],
-      zoom: 10,
-    })
-
-    map.current.addControl(new mapboxgl.NavigationControl(), 'top-right')
-    map.current.addControl(new mapboxgl.FullscreenControl(), 'top-right')
-
-    map.current.on('style.load', () => {
-      updateRoutes()
-    })
-
-    return () => {
-      map.current?.remove()
-      map.current = null
-    }
-  }, [dark])
-
-  useEffect(() => {
-    if (map.current?.isStyleLoaded()) {
-      updateRoutes()
-    } else {
-      map.current?.once('style.load', () => updateRoutes())
-    }
-  }, [activities, selectedActivity])
-
-  function updateRoutes() {
-    if (!map.current) return
-
-    // Remove existing source/layer
-    if (map.current.getLayer('routes')) map.current.removeLayer('routes')
-    if (map.current.getSource('routes')) map.current.removeSource('routes')
-    if (map.current.getLayer('selected')) map.current.removeLayer('selected')
-    if (map.current.getSource('selected')) map.current.removeSource('selected')
+    const selected = selectedRef.current
+    const acts = activitiesRef.current
 
     // If a single activity is selected, show only that route highlighted
-    if (selectedActivity?.summary_polyline) {
+    if (selected?.summary_polyline) {
       const coords = polyline
-        .decode(selectedActivity.summary_polyline)
+        .decode(selected.summary_polyline)
         .map(([lat, lng]) => [lng, lat])
 
-      map.current.addSource('selected', {
+      m.addSource('selected', {
         type: 'geojson',
         data: {
           type: 'Feature',
@@ -83,12 +55,12 @@ export function RouteMap({ activities, selectedActivity, dark, onClearSelection 
         },
       })
 
-      map.current.addLayer({
+      m.addLayer({
         id: 'selected',
         type: 'line',
         source: 'selected',
         paint: {
-          'line-color': selectedActivity.type === 'Run' ? '#f97316' : '#3b82f6',
+          'line-color': selected.type === 'Run' ? '#f97316' : '#3b82f6',
           'line-width': 3,
           'line-opacity': 0.9,
         },
@@ -96,12 +68,12 @@ export function RouteMap({ activities, selectedActivity, dark, onClearSelection 
 
       const bounds = new mapboxgl.LngLatBounds()
       for (const c of coords) bounds.extend(c as [number, number])
-      map.current.fitBounds(bounds, { padding: 50, maxZoom: 14 })
+      m.fitBounds(bounds, { padding: 50, maxZoom: 14 })
       return
     }
 
     // Otherwise show all routes
-    const features = activities
+    const features = acts
       .filter((a) => a.summary_polyline)
       .map((a) => {
         const coords = polyline
@@ -119,7 +91,7 @@ export function RouteMap({ activities, selectedActivity, dark, onClearSelection 
 
     if (features.length === 0) return
 
-    map.current.addSource('routes', {
+    m.addSource('routes', {
       type: 'geojson',
       data: {
         type: 'FeatureCollection',
@@ -127,7 +99,7 @@ export function RouteMap({ activities, selectedActivity, dark, onClearSelection 
       },
     })
 
-    map.current.addLayer({
+    m.addLayer({
       id: 'routes',
       type: 'line',
       source: 'routes',
@@ -145,10 +117,8 @@ export function RouteMap({ activities, selectedActivity, dark, onClearSelection 
     })
 
     // Fit bounds to majority of routes (ignore outliers)
-    // Use median-based approach: find the region where most routes are
     const allCoords: [number, number][] = []
     for (const f of features) {
-      // Use first coord of each route as representative point
       if (f.geometry.coordinates.length > 0) {
         allCoords.push(f.geometry.coordinates[0] as [number, number])
       }
@@ -156,19 +126,63 @@ export function RouteMap({ activities, selectedActivity, dark, onClearSelection 
 
     if (allCoords.length === 0) return
 
-    // Sort by lng and lat, take the middle 80% to exclude outliers
     const trimPct = 0.1
     const trimCount = Math.floor(allCoords.length * trimPct)
 
-    const lngs = allCoords.map(c => c[0]).sort((a, b) => a - b)
-    const lats = allCoords.map(c => c[1]).sort((a, b) => a - b)
+    const lngs = allCoords.map((c) => c[0]).sort((a, b) => a - b)
+    const lats = allCoords.map((c) => c[1]).sort((a, b) => a - b)
 
     const bounds = new mapboxgl.LngLatBounds(
       [lngs[trimCount], lats[trimCount]],
       [lngs[lngs.length - 1 - trimCount], lats[lats.length - 1 - trimCount]]
     )
 
-    map.current.fitBounds(bounds, { padding: 30, maxZoom: 13 })
+    m.fitBounds(bounds, { padding: 30, maxZoom: 13 })
+  })
+
+  useEffect(() => {
+    if (!mapContainer.current || !MAPBOX_TOKEN) return
+
+    mapboxgl.accessToken = MAPBOX_TOKEN
+    mapReady.current = false
+    const m = new mapboxgl.Map({
+      container: mapContainer.current,
+      style,
+      language: locale === 'zh' ? 'zh-Hans' : 'en',
+      center: [121.4, 31.2],
+      zoom: 10,
+    })
+    map.current = m
+
+    m.addControl(new mapboxgl.NavigationControl(), 'top-right')
+    m.addControl(new mapboxgl.FullscreenControl(), 'top-right')
+
+    m.on('style.load', () => {
+      mapReady.current = true
+      updateRoutes.current()
+    })
+
+    return () => {
+      m.remove()
+      map.current = null
+      mapReady.current = false
+    }
+  }, [dark, locale, style])
+
+  useEffect(() => {
+    if (mapReady.current) {
+      updateRoutes.current()
+    }
+  }, [activities, selectedActivity])
+
+  if (!MAPBOX_TOKEN) {
+    return (
+      <div className="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl overflow-hidden h-[280px] flex items-center justify-center p-4 text-center text-xs text-[var(--color-muted)]">
+        {locale === 'zh'
+          ? '未配置 Mapbox Token，请在 GitHub Secrets 中添加 MAPBOX_TOKEN 后重新部署。'
+          : 'Mapbox token missing. Add MAPBOX_TOKEN in GitHub Secrets and redeploy.'}
+      </div>
+    )
   }
 
   return (

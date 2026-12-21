@@ -7,8 +7,7 @@ import 'mapbox-gl/dist/mapbox-gl.css'
 import type { Activity } from '../types'
 import { parseMovingTime, formatPace } from '../hooks/useActivities'
 import { useLocale } from '../hooks/useLocale'
-
-const MAPBOX_TOKEN = 'pk.eyJ1IjoiYmVuLTI5IiwiYSI6ImNrZ3Q4Ym9mMDBqMGYyeXFvODV2dWl6YzQifQ.gSKoWF-fMjhzU67TuDezJQ'
+import { MAPBOX_TOKEN } from '../config'
 
 interface MarathonPageProps {
   activities: Activity[]
@@ -71,12 +70,18 @@ function TrackMapModal({ activity, dark, onClose }: { activity: Activity; dark?:
   const style = dark !== false ? 'mapbox://styles/mapbox/dark-v11' : 'mapbox://styles/mapbox/light-v11'
 
   useEffect(() => {
-    if (!mapContainer.current) return
+    if (!mapContainer.current || !MAPBOX_TOKEN) return
     mapboxgl.accessToken = MAPBOX_TOKEN
-    const m = new mapboxgl.Map({ container: mapContainer.current, style, center: [108, 35], zoom: 4 })
+    const m = new mapboxgl.Map({
+      container: mapContainer.current,
+      style,
+      language: locale === 'zh' ? 'zh-Hans' : 'en',
+      center: [108, 35],
+      zoom: 4,
+    })
     m.addControl(new mapboxgl.NavigationControl(), 'top-right')
     map.current = m
-    m.on('load', () => {
+    m.on('style.load', () => {
       if (!activity.summary_polyline) return
       const coords = polyline.decode(activity.summary_polyline).map(([lat, lng]) => [lng, lat] as [number, number])
       m.addSource('route', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } } })
@@ -86,7 +91,7 @@ function TrackMapModal({ activity, dark, onClose }: { activity: Activity; dark?:
       m.fitBounds(bounds, { padding: 60, maxZoom: 14 })
     })
     return () => { m.remove(); map.current = null }
-  }, [activity, style])
+  }, [activity, locale, style])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
@@ -112,7 +117,13 @@ function TrackMapModal({ activity, dark, onClose }: { activity: Activity; dark?:
             </svg>
           </button>
         </div>
-        <div className="relative flex-1" ref={mapContainer} />
+        {MAPBOX_TOKEN ? (
+          <div className="relative flex-1" ref={mapContainer} />
+        ) : (
+          <div className="relative flex-1 flex items-center justify-center p-4 text-xs text-[var(--color-muted)]">
+            {locale === 'zh' ? '未配置 MAPBOX_TOKEN' : 'MAPBOX_TOKEN not configured'}
+          </div>
+        )}
       </div>
     </div>
   )

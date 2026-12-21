@@ -8,8 +8,7 @@ import { getAvailableYears, formatDistance, parseMovingTime, formatPace } from '
 import { useLocale } from '../hooks/useLocale'
 import { BrandingBar } from './BrandingBar'
 import { HighlightActivities } from './HighlightActivities'
-
-const MAPBOX_TOKEN = 'pk.eyJ1IjoiYmVuLTI5IiwiYSI6ImNrZ3Q4Ym9mMDBqMGYyeXFvODV2dWl6YzQifQ.gSKoWF-fMjhzU67TuDezJQ'
+import { MAPBOX_TOKEN } from '../config'
 
 type SportType = 'Run' | 'Ride' | 'Hike' | 'Swim'
 
@@ -65,6 +64,7 @@ function TrackThumb({ activity, color, selected, onClick }: {
 function TrackMap({ activity, activities, dark }: {
   activity: Activity | null; activities: Activity[]; dark?: boolean
 }) {
+  const { locale } = useLocale()
   const mapContainer = useRef<HTMLDivElement>(null)
   const map = useRef<mapboxgl.Map | null>(null)
   const mapReady = useRef(false)
@@ -115,23 +115,36 @@ function TrackMap({ activity, activities, dark }: {
 
   // Init map once
   useEffect(() => {
-    if (!mapContainer.current) return
-    if (map.current) { map.current.setStyle(style); return }
+    if (!mapContainer.current || !MAPBOX_TOKEN) return
     mapboxgl.accessToken = MAPBOX_TOKEN
     mapReady.current = false
-    map.current = new mapboxgl.Map({ container: mapContainer.current, style, center: [108, 35], zoom: 3 })
+    map.current = new mapboxgl.Map({
+      container: mapContainer.current,
+      style,
+      language: locale === 'zh' ? 'zh-Hans' : 'en',
+      center: [108, 35],
+      zoom: 3,
+    })
     map.current.addControl(new mapboxgl.NavigationControl(), 'top-right')
     map.current.on('style.load', () => {
       mapReady.current = true
       updateRoutes.current()
     })
     return () => { map.current?.remove(); map.current = null; mapReady.current = false }
-  }, [dark])
+  }, [dark, locale, style])
 
   // Re-render routes when selection or data changes
   useEffect(() => {
     if (mapReady.current) updateRoutes.current()
   }, [activity, activities])
+
+  if (!MAPBOX_TOKEN) {
+    return (
+      <div className="w-full h-full flex items-center justify-center p-4 text-center text-xs text-[var(--color-muted)]">
+        {locale === 'zh' ? '未配置 MAPBOX_TOKEN' : 'MAPBOX_TOKEN not configured'}
+      </div>
+    )
+  }
 
   return <div ref={mapContainer} className="w-full h-full" />
 }

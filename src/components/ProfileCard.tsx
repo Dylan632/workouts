@@ -4,11 +4,8 @@ import type { Activity, SportFilter } from '../types'
 import { useLocale } from '../hooks/useLocale'
 import { useGitHubAuthContext } from '../hooks/useGitHubAuthContext'
 import { formatDistance, parseMovingTime, extractProvince } from '../hooks/useActivities'
-import rawConfig from '@config'
+import { REPO_OWNER, REPO_NAME } from '../config'
 
-const config = rawConfig as { repoOwner?: string; repoName?: string }
-const REPO_OWNER = config.repoOwner ?? 'zhaohongxuan'
-const REPO_NAME  = config.repoName  ?? 'workouts'
 const WORKFLOW_FILE = 'run_data_sync.yml'
 
 type RunStatus = 'idle' | 'triggering' | 'queued' | 'in_progress' | 'success' | 'failure' | 'error'
@@ -254,7 +251,7 @@ export function ProfileCard({ activities, filter = 'all' }: ProfileCardProps) {
                 <button
                   onClick={() => void triggerSync()}
                   disabled={runStatus === 'triggering' || runStatus === 'queued' || runStatus === 'in_progress'}
-                  title={locale === 'zh' ? '触发 Strava 同步' : 'Trigger Strava sync'}
+                  title={locale === 'zh' ? '触发数据同步' : 'Trigger data sync'}
                   className="flex items-center gap-1 text-xs text-[var(--color-muted)] hover:text-[var(--color-accent)] disabled:opacity-40 transition-colors"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${runStatus === 'in_progress' || runStatus === 'triggering' ? 'animate-spin' : ''}`} />

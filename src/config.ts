@@ -16,6 +16,9 @@ export interface GoalConfig {
 interface AppConfig {
   locale: Locale
   theme: 'light' | 'dark' | 'system'
+  mapbox_token?: string
+  repoOwner?: string
+  repoName?: string
   goals: Record<string, GoalConfig>
 }
 
@@ -23,6 +26,13 @@ const config = rawConfig as AppConfig
 
 export const DEFAULT_LOCALE: Locale = config.locale ?? 'zh'
 export const DEFAULT_THEME: 'light' | 'dark' | 'system' = config.theme ?? 'system'
+export const MAPBOX_TOKEN: string =
+  (import.meta.env.VITE_MAPBOX_TOKEN as string | undefined)?.trim() ||
+  config.mapbox_token?.trim() ||
+  ''
+export const REPO_OWNER: string = config.repoOwner ?? 'Dylan632'
+export const REPO_NAME: string = config.repoName ?? 'workouts'
+export const REPO_URL: string = `https://github.com/${REPO_OWNER}/${REPO_NAME}`
 export const GOALS: Record<string, GoalConfig> = config.goals ?? {}
 export const DEFAULT_GOAL: GoalConfig = GOALS.all ?? {
   yearly: 2000,

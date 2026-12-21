@@ -23,6 +23,7 @@ KEEP2STRAVA = {
     "outdoorRunning": "Run",
     "outdoorCycling": "Ride",
     "indoorRunning": "VirtualRun",
+    "mountaineering": "Hike",
 }
 # need to test
 LOGIN_API = "https://api.gotokeep.com/v1.1/users/login"
@@ -35,6 +36,18 @@ TIMESTAMP_THRESHOLD_IN_DECISECOND = 3_600_000  # Threshold for target timestamp 
 
 # If your points need trans from gcj02 to wgs84 coordinate which use by Mapbox
 TRANS_GCJ02_TO_WGS84 = True
+
+
+def to_ms(ts):
+    """Normalize a Keep timestamp to milliseconds."""
+    ts = int(ts)
+    if ts > 10**14:  # microseconds
+        return ts // 1000
+    if ts > 10**11:  # milliseconds
+        return ts
+    if ts > 10**10:  # deciseconds
+        return ts * 100
+    return ts * 1000  # seconds
 
 
 def login(session, mobile, password):
@@ -106,7 +119,8 @@ def parse_raw_data_to_nametuple(
     # 5898009e387e28303988f3b7_9223370441312156007_rn middle
     keep_id = run_data["id"].split("_")[1]
 
-    start_time = run_data["startTime"]
+    start_time = to_ms(run_data["startTime"])
+    end_time = to_ms(run_data["endTime"])
     avg_heart_rate = None
     elevation_gain = None
     decoded_hr_data = []
@@ -140,7 +154,10 @@ def parse_raw_data_to_nametuple(
             p_hr = find_nearest_hr(decoded_hr_data, int(p["timestamp"]), start_time)
             if p_hr:
                 p["hr"] = p_hr
-        if run_data["dataType"].startswith("outdoor"):
+        if (
+            run_data["dataType"].startswith("outdoor")
+            or run_data["dataType"] == "mountaineering"
+        ):
             gpx_data = parse_points_to_gpx(
                 run_points_data_gpx, start_time, KEEP2STRAVA[run_data["dataType"]]
             )
@@ -154,7 +171,7 @@ def parse_raw_data_to_nametuple(
     start_date = datetime.fromtimestamp(start_time / 1000, tz=timezone.utc)
     tz_name = run_data.get("timezone", "")
     start_date_local = adjust_time(start_date, tz_name)
-    end = datetime.fromtimestamp(run_data["endTime"] / 1000, tz=timezone.utc)
+    end = datetime.fromtimestamp(end_time / 1000, tz=timezone.utc)
     end_local = adjust_time(end, tz_name)
     if not run_data["duration"]:
         print(f"ID {keep_id} has no total time just ignore please check")
@@ -171,14 +188,11 @@ def parse_raw_data_to_nametuple(
         "end_local": datetime.strftime(end_local, "%Y-%m-%d %H:%M:%S"),
         "length": run_data["distance"],
         "average_heartrate": int(avg_heart_rate) if avg_heart_rate else None,
-        "elevation_gain": run_data["accumulativeUpliftedHeight"],
         "map": run_map(polyline_str),
         "start_latlng": start_latlng,
         "distance": run_data["distance"],
         "moving_time": timedelta(seconds=run_data["duration"]),
-        "elapsed_time": timedelta(
-            seconds=int((run_data["endTime"] - run_data["startTime"]) / 1000)
-        ),
+        "elapsed_time": timedelta(seconds=int((end_time - start_time) / 1000)),
         "average_speed": run_data["distance"] / run_data["duration"],
         "elevation_gain": elevation_gain,
         "location_country": str(run_data.get("region", "")),
@@ -199,7 +213,7 @@ def get_all_keep_tracks(
         runs = get_to_download_runs_ids(s, headers, api)
         runs = [run for run in runs if run.split("_")[1] not in old_tracks_ids]
         print(f"{len(runs)} new keep {api} data to generate")
-        old_gpx_ids = os.listdir(GPX_FOLDER)
+        old_gpx_ids = os.listdir(GPX_FOLDER) if os.path.exists(GPX_FOLDER) else []
         old_gpx_ids = [i.split(".")[0] for i in old_gpx_ids if not i.startswith(".")]
         for run in runs:
             print(f"parsing keep id {run}")
@@ -208,7 +222,8 @@ def get_all_keep_tracks(
                 track = parse_raw_data_to_nametuple(
                     run_data, old_gpx_ids, s, with_download_gpx
                 )
-                tracks.append(track)
+                if track:
+                    tracks.append(track)
             except Exception as e:
                 print(f"Something wrong paring keep id {run}" + str(e))
     return tracks
@@ -227,20 +242,18 @@ def parse_points_to_gpx(run_points_data, start_time, sport_type):
         gpx_data (str): GPX data in string format.
     """
     points_dict_list = []
-    # early timestamp fields in keep's data stands for delta time, but in newly data timestamp field stands for exactly time,
-    # so it does'nt need to plus extra start_time
-    if run_points_data[0]["timestamp"] > TIMESTAMP_THRESHOLD_IN_DECISECOND:
-        start_time = 0
+    start_ms = to_ms(start_time)
 
     for point in run_points_data:
+        stamp = int(point["timestamp"])
+        if stamp < TIMESTAMP_THRESHOLD_IN_DECISECOND:
+            point_ms = start_ms + stamp * 100
+        else:
+            point_ms = to_ms(stamp)
         points_dict = {
             "latitude": point["latitude"],
             "longitude": point["longitude"],
-            "time": datetime.fromtimestamp(
-                (point["timestamp"] * 100 + start_time)
-                / 1000,  # note that the timestamp of a point is decisecond(分秒)
-                tz=timezone.utc,
-            ),
+            "time": datetime.fromtimestamp(point_ms / 1000, tz=timezone.utc),
             "elevation": point.get("altitude"),
             "hr": point.get("hr"),
         }
@@ -297,12 +310,13 @@ def find_nearest_hr(
     # init difference value
     min_difference = float("inf")
     if target_time > TIMESTAMP_THRESHOLD_IN_DECISECOND:
-        target_time = (
-            target_time * 100 - start_time
-        ) / 100  # note that the unit of target_time is decisecond and the unit of start_time is normal millisecond
+        # note that the unit of target_time is decisecond and the unit of start_time is normal millisecond
+        target_time = target_time - start_time // 100
 
     for item in hr_data_list:
-        timestamp = item["timestamp"]
+        timestamp = item.get("timestamp")
+        if not timestamp:
+            continue
         difference = abs(timestamp - target_time)
 
         if difference <= threshold and difference < min_difference:

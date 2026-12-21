@@ -1,4 +1,5 @@
 import siteMetadata from '../static/site-metadata'
+import { REPO_URL } from '../config'
 
 export function BrandingBar() {
   return (
@@ -6,7 +7,7 @@ export function BrandingBar() {
       <img src={siteMetadata.logo} alt="avatar" className="w-7 h-7 rounded-full" />
       <div className="flex flex-col gap-0.5">
         <span className="text-xs font-semibold">WORKOUT LOG</span>
-        <span className="text-[10px] text-[var(--color-muted)]">https://github.com/zhaohongxuan/workouts</span>
+        <span className="text-[10px] text-[var(--color-muted)]">{REPO_URL}</span>
       </div>
     </div>
   )

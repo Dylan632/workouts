@@ -5,10 +5,13 @@
 
 # 默认语言：zh（中文）| en（英文）
 # 用户手动切换后会保存到 localStorage，下次访问以用户选择为准
-locale: en
+locale: zh
 
 # 默认主题：system（跟随系统）| light（浅色）| dark（深色）
 theme: dark
+
+# Mapbox public access token（生产环境通过 GitHub Actions Secret MAPBOX_TOKEN 注入）
+mapbox_token: ''
 
 # ── 运动目标 ──────────────────────────────────────────────────────────────────
 # unit: distance → 单位 km
@@ -16,15 +19,15 @@ theme: dark
 
 goals:
   all:
-    yearly: 2500
-    monthly: 150
-    weekly: 35
+    yearly: 3000
+    monthly: 250
+    weekly: 60
     unit: distance
 
   Run:
-    yearly: 1200
-    monthly: 100
-    weekly: 25
+    yearly: 2000
+    monthly: 150
+    weekly: 35
     unit: distance
 
   Ride:
@@ -55,8 +58,8 @@ goals:
 # GitHub OAuth App 的 Client ID（Device Flow 不需要 client_secret，client_id 可公开）
 # 注册地址：https://github.com/settings/applications/new
 # Authorization callback URL 填写你的站点域名即可（Device Flow 不实际使用 callback）
-githubClientId: 'Ov23liIA4gcZ3hXZkJnP'
+githubClientId: ''
 
 # 打卡数据存储位置（当前 repo），格式：username/repo-name
-repoOwner: 'zhaohongxuan'
+repoOwner: 'Dylan632'
 repoName: 'workouts'

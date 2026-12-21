@@ -16,23 +16,23 @@ const getBasePath = () => {
 };
 
 const data: ISiteMetadataResult = {
-  siteTitle: 'Workouts Map',
-  siteUrl: 'https://zhaohongxuan.github.io',
-  logo: 'https://avatars.githubusercontent.com/u/8613196?v=4',
-  description: 'Personal site and blog',
-  keywords: 'workouts, running, cycling, riding, roadtrip, hiking, swimming',
+  siteTitle: 'Dylan Workouts',
+  siteUrl: 'https://dylan632.github.io/workouts/',
+  logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTtc69JxHNcmN1ETpMUX4dozAgAN6iPjWalQ&usqp=CAU',
+  description: 'Dylan personal workout dashboard',
+  keywords: 'workouts, running, cycling, riding, hiking, swimming',
   navLinks: [
     {
-      name: 'Strava',
-      url: 'https://www.strava.com/athletes/hank_zhao',
+      name: 'Running',
+      url: 'https://dylan632.github.io/running_page/',
+    },
+    {
+      name: 'Cycling',
+      url: 'https://dylan632.github.io/cycling/',
     },
     {
       name: 'Summary',
       url: `${getBasePath()}/summary`,
-    },
-    {
-      name: 'Blog',
-      url: 'https://zhaohongxuan.github.io',
     },
   ],
 };
