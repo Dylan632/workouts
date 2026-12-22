@@ -27,6 +27,7 @@ import uuid
 import requests
 
 from config import (
+    IGNORED_ACTIVITY_IDS,
     JSON_FILE,
     MIN_RIDE_DISTANCE_METERS,
     MIN_RUN_DISTANCE_METERS,
@@ -368,6 +369,8 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
             if ts and ts < cutoff:
                 # List is newest-first, so once we pass the cutoff the rest are older.
                 return _finalize(session, total_fetched)
+            if int(raw["id"]) in IGNORED_ACTIVITY_IDS:
+                continue
             if only_run and raw.get("sport_type") != "Run":
                 continue
             sport_type = raw.get("sport_type")

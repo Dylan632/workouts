@@ -136,6 +136,9 @@ MIN_RUN_DISTANCE_METERS = 1500
 MIN_WALK_DISTANCE_METERS = 3000
 MIN_RIDE_DISTANCE_METERS = 10000
 
+# Split Strava activities merged locally in data.db; skip on future syncs.
+IGNORED_ACTIVITY_IDS = (17982819995, 17983204059)
+
 STRAVA_GARMIN_TYPE_DICT = {
     "Hike": "hiking",
     "Run": "running",
