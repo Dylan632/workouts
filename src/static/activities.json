@@ -2016,22 +2016,6 @@
 "streak": 20
 },
 {
-"run_id": 12041929385,
-"name": "Afternoon Run",
-"distance": 1886.28,
-"moving_time": "0:09:32",
-"type": "Run",
-"start_date": "2024-08-02T08:41:01+0000",
-"start_date_local": "2024-08-02 16:41:01",
-"location_country": "\u73e0\u57ce\u8def, \u8398\u5e84\u9547, \u95f5\u884c\u533a, \u4e0a\u6d77\u5e02, 201100, \u4e2d\u56fd",
-"summary_polyline": "{kz|DswzcVITc@XwCe@}Bn@SpASnDo@zFWReCZaAV[RC`@`@jCEt@WfA_BzCo@j@cCrAYx@@j@Z`Ar@vDCtCmSrJeF|Ca@ZQZ?VT|@hB|DbBlEdFhLnG|M",
-"average_heartrate": 98.16013628620102,
-"average_speed": 3.2976923076923077,
-"elevation_gain": 18.4,
-"source": "strava",
-"streak": 21
-},
-{
 "run_id": 12043903479,
 "name": "Nike Run Club: \u661f\u671f\u4e94 \u665a\u95f4\u8dd1",
 "distance": 10532.6,
