@@ -43,3 +43,18 @@ export const WORKOUT_TYPES: WorkoutType[] = [
   'HighIntensityIntervalTraining',
   'Elliptical',
 ]
+
+export type BestEffortKey = '5K' | '10K' | 'Half Marathon' | 'Marathon'
+
+export interface BestEffortEntry {
+  label: string
+  time: string
+  seconds: number
+  activity_id: number
+}
+
+export interface BestEffortsData {
+  source: string
+  updated_at: string
+  efforts: Partial<Record<BestEffortKey, BestEffortEntry | null>>
+}

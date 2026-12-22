@@ -1,0 +1,25 @@
+{
+  "source": "strava",
+  "updated_at": "2026-12-22T03:26:00Z",
+  "efforts": {
+    "5K": {
+      "label": "5K",
+      "time": "25:22",
+      "seconds": 1522,
+      "activity_id": 14678768220
+    },
+    "10K": {
+      "label": "10K",
+      "time": "54:48",
+      "seconds": 3288,
+      "activity_id": 13012725055
+    },
+    "Half Marathon": {
+      "label": "Half-Marathon",
+      "time": "2:43:18",
+      "seconds": 9798,
+      "activity_id": 14616769041
+    },
+    "Marathon": null
+  }
+}

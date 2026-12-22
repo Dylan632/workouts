@@ -20,6 +20,7 @@ import base64
 import datetime
 import json
 import os
+import re
 import sys
 import time
 import uuid
@@ -27,6 +28,7 @@ import uuid
 import requests
 
 from config import (
+    BEST_EFFORTS_FILE,
     JSON_FILE,
     MIN_RIDE_DISTANCE_METERS,
     MIN_RUN_DISTANCE_METERS,
@@ -55,7 +57,21 @@ TRAINING_ACTIVITIES_URL = (
     "?keywords=&sport_type=&tags=&commute=&private_activities=&trainer=&gear="
     "&search_session_id={sid}&new_activity_only=false&page={page}"
 )
+TRAINING_PAGE_URL = "https://www.strava.com/athlete/training"
+SIDEBAR_COMPARISON_URL = (
+    "https://www.strava.com/athletes/{athlete_id}"
+    "/profile_sidebar_comparison?hl=en-US"
+)
 STREAMS_URL = "https://www.strava.com/activities/{aid}/streams"
+
+BEST_EFFORT_KEYS = ("5K", "10K", "Half Marathon", "Marathon")
+BEST_EFFORT_LABEL_MAP = {
+    "5k": "5K",
+    "10k": "10K",
+    "half-marathon": "Half Marathon",
+    "half marathon": "Half Marathon",
+    "marathon": "Marathon",
+}
 
 # Keep the list-call header set that the web client needs to return JSON models.
 LIST_HEADERS = {
@@ -367,7 +383,7 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
             ts = raw.get("start_date_local_raw")
             if ts and ts < cutoff:
                 # List is newest-first, so once we pass the cutoff the rest are older.
-                return _finalize(session, total_fetched)
+                return _finalize(session, total_fetched, client=client)
             if only_run and raw.get("sport_type") != "Run":
                 continue
             sport_type = raw.get("sport_type")
@@ -398,7 +414,7 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
         page += 1
         time.sleep(1.0 if skip_existing else 0.3)  # be gentle with rate limits
 
-    return _finalize(session, total_fetched)
+    return _finalize(session, total_fetched, client=client)
 
 
 def _sync_one(client, session, raw, polite_delay=0.0):
@@ -437,13 +453,129 @@ def _sync_one(client, session, raw, polite_delay=0.0):
     sys.stdout.flush()
 
 
-def _finalize(session, count):
+def _parse_strava_duration(text):
+    """Parse Strava duration strings ('2:43:18', '54:48', '51s') into seconds."""
+    cleaned = text.strip()
+    if not cleaned:
+        return None
+    if cleaned.endswith("s") and cleaned[:-1].isdigit():
+        return int(cleaned[:-1])
+    parts = cleaned.split(":")
+    if not all(p.isdigit() for p in parts):
+        return None
+    nums = [int(p) for p in parts]
+    if len(nums) == 3:
+        return nums[0] * 3600 + nums[1] * 60 + nums[2]
+    if len(nums) == 2:
+        return nums[0] * 60 + nums[1]
+    if len(nums) == 1:
+        return nums[0]
+    return None
+
+
+def _parse_best_efforts_html(html):
+    """Extract Strava official Run Best Efforts from profile sidebar HTML."""
+    section_idx = html.find("definition-best-efforts")
+    if section_idx < 0:
+        section_idx = html.find("Best Efforts")
+    if section_idx < 0:
+        return None
+    end_idx = html.find("</tbody>", section_idx)
+    if end_idx > section_idx:
+        section = html[section_idx:end_idx]
+    else:
+        section = html[section_idx:]
+
+    efforts = {k: None for k in BEST_EFFORT_KEYS}
+    row_pattern = re.compile(
+        r"<tr[^>]*>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>\s*"
+        r'<a[^>]*href="/activities/(\d+)[^"]*"[^>]*>(.*?)</a>\s*</td>\s*</tr>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    matched_any = False
+    for label_raw, aid_str, time_raw in row_pattern.findall(section):
+        label = re.sub(r"<[^>]+>", "", label_raw).strip()
+        time_text = re.sub(r"<[^>]+>", "", time_raw).strip()
+        key = BEST_EFFORT_LABEL_MAP.get(label.lower())
+        if not key:
+            continue
+        secs = _parse_strava_duration(time_text)
+        if secs is None:
+            continue
+        efforts[key] = {
+            "label": label,
+            "time": time_text,
+            "seconds": secs,
+            "activity_id": int(aid_str),
+        }
+        matched_any = True
+
+    return efforts if matched_any else None
+
+
+def _fetch_athlete_id(client):
+    """Discover the logged-in Strava athlete ID from the training page."""
+    resp = client._session.get(TRAINING_PAGE_URL, timeout=30)
+    resp.raise_for_status()
+    html = resp.text
+    patterns = (r"athlete_id[\x27\x22]?\s*[:=]\s*(\d+)", r"/athletes/(\d+)")
+    for pattern in patterns:
+        match = re.search(pattern, html)
+        if match:
+            return match.group(1)
+    return None
+
+
+def _sync_best_efforts(client):
+    """Fetch Strava official Run Best Efforts and write best_efforts.json.
+
+    Failures are non-fatal so existing best_efforts.json is preserved and
+    activity sync never breaks if Strava changes its sidebar markup.
+    """
+    try:
+        athlete_id = _fetch_athlete_id(client)
+        if not athlete_id:
+            print("WARNING: could not determine Strava athlete_id; skipping PR sync.")
+            return False
+        resp = client._session.get(
+            SIDEBAR_COMPARISON_URL.format(athlete_id=athlete_id),
+            headers={"x-requested-with": "XMLHttpRequest"},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        efforts = _parse_best_efforts_html(resp.text)
+        if not efforts:
+            print("WARNING: Strava Best Efforts table not found; keeping existing PRs.")
+            return False
+        payload = {
+            "source": "strava",
+            "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            ),
+            "efforts": efforts,
+        }
+        with open(BEST_EFFORTS_FILE, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        summary = ", ".join(
+            f"{k}={v['time']}" for k, v in efforts.items() if v is not None
+        )
+        print(f"Best Efforts synced ({summary})")
+        return True
+    except Exception as e:
+        print(f"WARNING: failed to sync Strava Best Efforts ({e}); keeping existing.")
+        return False
+
+
+def _finalize(session, count, client=None):
     from generator import Generator
 
     gen = Generator(SQL_FILE)
     activities_list = gen.loadForMapping()
     with open(JSON_FILE, "w") as f:
         json.dump(activities_list, f, indent=0)
+    if client is not None:
+        _sync_best_efforts(client)
     print(f"\nDone: {count} activities synced.")
     return count
 

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Activity } from '../types'
+import type { Activity, BestEffortKey, BestEffortsData } from '../types'
 import { parseMovingTime } from '../hooks/useActivities'
 import { useLocale } from '../hooks/useLocale'
+import rawBestEfforts from '../static/best_efforts.json'
 
 const STORAGE_KEY = 'highlight_pinned_ids'
 
@@ -21,12 +22,22 @@ interface HighlightItem {
 const PACE_MIN = 180
 const PACE_MAX = 480
 
-const DISTANCE_BESTS: { key: string; min: number; max: number; icon: string; zh: string; en: string }[] = [
-  { key: '5k', min: 4.8, max: 5.5, icon: '🥇', zh: '最快 5K', en: 'Fastest 5K' },
-  { key: '10k', min: 9.5, max: 11, icon: '🥇', zh: '最快 10K', en: 'Fastest 10K' },
-  { key: 'half', min: 20, max: 22.5, icon: '🥇', zh: '最快半马', en: 'Fastest Half' },
-  { key: 'full', min: 41, max: 44, icon: '🥇', zh: '最快全马', en: 'Fastest Full' },
+const DISTANCE_BESTS: {
+  key: string
+  effortKey: BestEffortKey
+  min: number
+  max: number
+  icon: string
+  zh: string
+  en: string
+}[] = [
+  { key: '5k', effortKey: '5K', min: 4.8, max: 5.5, icon: '🥇', zh: '最快 5K', en: 'Fastest 5K' },
+  { key: '10k', effortKey: '10K', min: 9.5, max: 11, icon: '🥇', zh: '最快 10K', en: 'Fastest 10K' },
+  { key: 'half', effortKey: 'Half Marathon', min: 20, max: 22.5, icon: '🥇', zh: '最快半马', en: 'Fastest Half' },
+  { key: 'full', effortKey: 'Marathon', min: 41, max: 44, icon: '🥇', zh: '最快全马', en: 'Fastest Full' },
 ]
+
+const bestEffortsData = rawBestEfforts as BestEffortsData
 
 function isValidPace(a: Activity): boolean {
   if (a.type !== 'Run' || !(a.average_speed > 0)) return false
@@ -98,8 +109,21 @@ function buildMilestones(activities: Activity[]): HighlightItem[] {
     ensure(streak).badges.push({ icon: '🔥', labelZh: `连续 ${streak.streak} 天`, labelEn: `${streak.streak}-day streak` })
   }
 
-  // Distance PRs
+  // Distance PRs (prefer Strava official Best Efforts when in scope)
+  const hasOfficial = bestEffortsData?.source === 'strava' && Boolean(bestEffortsData.efforts)
+  const activityById = new Map(activities.map(a => [a.run_id, a]))
   for (const d of DISTANCE_BESTS) {
+    const entry = hasOfficial ? (bestEffortsData.efforts[d.effortKey] ?? null) : null
+    const officialAct = entry ? activityById.get(entry.activity_id) : undefined
+    if (officialAct && entry) {
+      ensure(officialAct).badges.push({
+        icon: d.icon,
+        labelZh: `${d.zh} · ${entry.time}`,
+        labelEn: `${d.en} · ${entry.time}`,
+      })
+      continue
+    }
+    if (hasOfficial && entry === null) continue
     const best = nonGym
       .filter(a => a.type === 'Run' && a.distance / 1000 >= d.min && a.distance / 1000 <= d.max && isValidPace(a))
       .reduce<Activity | null>((b, a) => (!b || a.average_speed > b.average_speed ? a : b), null)
