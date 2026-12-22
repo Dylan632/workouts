@@ -30,9 +30,11 @@ import requests
 from config import (
     BEST_EFFORTS_FILE,
     JSON_FILE,
+    MIN_OTHER_WORKOUT_SECONDS,
     MIN_RIDE_DISTANCE_METERS,
     MIN_RUN_DISTANCE_METERS,
     MIN_WALK_DISTANCE_METERS,
+    MIN_WEIGHT_TRAINING_SECONDS,
     SQL_FILE,
     TYPE_DICT,
     WORKOUT_RAW_TYPES,
@@ -400,6 +402,18 @@ def run_strava_web_sync(jwt, days=7, only_run=False):
             if (
                 sport_type in RIDE_SPORT_TYPES
                 and distance_raw < MIN_RIDE_DISTANCE_METERS
+            ):
+                continue
+            moving_time_raw = int(raw.get("moving_time_raw") or 0)
+            if (
+                sport_type == "WeightTraining"
+                and moving_time_raw <= MIN_WEIGHT_TRAINING_SECONDS
+            ):
+                continue
+            if (
+                sport_type in WORKOUT_RAW_TYPES
+                and sport_type != "WeightTraining"
+                and moving_time_raw <= MIN_OTHER_WORKOUT_SECONDS
             ):
                 continue
             if skip_existing and int(raw["id"]) in existing_strava_ids:

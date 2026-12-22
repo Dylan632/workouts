@@ -6,9 +6,12 @@ import arrow
 import stravalib
 from config import (
     MAPPING_TYPE,
+    MIN_OTHER_WORKOUT_SECONDS,
     MIN_RIDE_DISTANCE_METERS,
     MIN_RUN_DISTANCE_METERS,
     MIN_WALK_DISTANCE_METERS,
+    MIN_WEIGHT_TRAINING_SECONDS,
+    WORKOUT_RAW_TYPES,
 )
 from gpxtrackposter import track_loader
 from sqlalchemy import func
@@ -253,6 +256,20 @@ class Generator:
             if (
                 activity.type in ("Ride", "VirtualRide", "Indoor Ride")
                 and (activity.distance or 0) < MIN_RIDE_DISTANCE_METERS
+            ):
+                continue
+            moving_secs = 0
+            if isinstance(activity.moving_time, datetime.timedelta):
+                moving_secs = activity.moving_time.total_seconds()
+            if (
+                activity.type == "WeightTraining"
+                and moving_secs <= MIN_WEIGHT_TRAINING_SECONDS
+            ):
+                continue
+            if (
+                activity.type in WORKOUT_RAW_TYPES
+                and activity.type != "WeightTraining"
+                and moving_secs <= MIN_OTHER_WORKOUT_SECONDS
             ):
                 continue
             # Determine running streak.
