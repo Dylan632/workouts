@@ -1,10 +1,12 @@
 import { useState, useCallback, useEffect } from 'react'
 import { RefreshCw, CheckCircle, XCircle, Clock, Loader, Route } from 'lucide-react'
 import type { Activity, SportFilter } from '../types'
+import { WORKOUT_TYPES } from '../types'
 import { useLocale } from '../hooks/useLocale'
 import { useGitHubAuthContext } from '../hooks/useGitHubAuthContext'
 import { formatDistance, parseMovingTime, extractProvince } from '../hooks/useActivities'
 import { REPO_OWNER, REPO_NAME } from '../config'
+import { SportIcon } from './SportIcon'
 
 const WORKFLOW_FILE = 'run_data_sync.yml'
 
@@ -44,7 +46,11 @@ export function ProfileCard({ activities, filter = 'all' }: ProfileCardProps) {
     })()
   }, [token])
 
-  const filteredActivities = filter === 'all' ? activities : activities.filter(a => a.type === filter)
+  const filteredActivities = filter === 'all'
+    ? activities
+    : filter === 'Gym'
+      ? activities.filter(a => (WORKOUT_TYPES as string[]).includes(a.type))
+      : activities.filter(a => a.type === filter)
 
   const totalDistance = filteredActivities.reduce((s, a) => s + a.distance, 0)
   const totalCount = filteredActivities.length
@@ -261,7 +267,7 @@ export function ProfileCard({ activities, filter = 'all' }: ProfileCardProps) {
             </div>
           </div>
           <p className="text-sm font-medium">
-            {latest.type === 'Run' ? '🏃 ' : latest.type === 'Ride' ? '🚴 ' : latest.type === 'Hike' ? '🥾 ' : latest.type === 'Walk' ? '🚶 ' : '🏋️ '}
+            <SportIcon type={latest.type} className="w-4 h-4 mr-1" />
             {latest.name || (latest.type === 'Run' ? 'Run' : 'Ride')}
             <span className="text-[var(--color-muted)] font-normal"> · {formatDistance(latest.distance)} km · {formatDate(latest.start_date_local)}</span>
           </p>

@@ -167,7 +167,7 @@ class WebActivity:
         raw_type = (
             raw.get("sport_type") or raw.get("activity_type_display_name") or "Workout"
         )
-        self.type = "Workout" if raw_type in WORKOUT_RAW_TYPES else raw_type
+        self.type = raw_type
         # subtype mirrors type (some generators/db layers read it, e.g. running_page)
         self.subtype = self.type
         # distance in meters

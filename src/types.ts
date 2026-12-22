@@ -3,7 +3,19 @@ export interface Activity {
   name: string
   distance: number // meters
   moving_time: string // "H:MM:SS"
-  type: 'Run' | 'Ride' | 'Hike' | 'Walk' | 'Swim' | 'Workout' | string
+  type:
+    | 'Run'
+    | 'Ride'
+    | 'Hike'
+    | 'Walk'
+    | 'Swim'
+    | 'WeightTraining'
+    | 'Badminton'
+    | 'StairStepper'
+    | 'Basketball'
+    | 'HighIntensityIntervalTraining'
+    | 'Elliptical'
+    | string
   start_date: string
   start_date_local: string
   location_country: string | null
@@ -16,5 +28,18 @@ export interface Activity {
 }
 
 export type SportFilter = 'all' | 'Run' | 'Ride' | 'Hike' | 'Walk' | 'Swim' | 'Gym'
-export type WorkoutType = 'Workout'
-export const WORKOUT_TYPES: WorkoutType[] = ['Workout']
+export type WorkoutType =
+  | 'WeightTraining'
+  | 'Badminton'
+  | 'StairStepper'
+  | 'Basketball'
+  | 'HighIntensityIntervalTraining'
+  | 'Elliptical'
+export const WORKOUT_TYPES: WorkoutType[] = [
+  'WeightTraining',
+  'Badminton',
+  'StairStepper',
+  'Basketball',
+  'HighIntensityIntervalTraining',
+  'Elliptical',
+]

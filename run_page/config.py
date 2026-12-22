@@ -110,13 +110,12 @@ TYPE_DICT = {
     "swimming": "Swim",
     "Pool Swim": "Swim",
     "Open Water": "Swim",
-    "WeightTraining": "Workout",
-    "Workout": "Workout",
-    "Badminton": "Workout",
-    "StairStepper": "Workout",
-    "Basketball": "Workout",
-    "HighIntensityIntervalTraining": "Workout",
-    "Elliptical": "Workout",
+    "WeightTraining": "WeightTraining",
+    "Badminton": "Badminton",
+    "StairStepper": "StairStepper",
+    "Basketball": "Basketball",
+    "HighIntensityIntervalTraining": "HighIntensityIntervalTraining",
+    "Elliptical": "Elliptical",
 }
 
 MAPPING_TYPE = [
@@ -129,7 +128,12 @@ MAPPING_TYPE = [
     "Walk",
     "Hike",
     "Swim",
-    "Workout",
+    "WeightTraining",
+    "Badminton",
+    "StairStepper",
+    "Basketball",
+    "HighIntensityIntervalTraining",
+    "Elliptical",
 ]
 
 MIN_RUN_DISTANCE_METERS = 1500

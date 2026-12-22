@@ -5,6 +5,7 @@ import type { Activity, SportFilter } from '../types'
 import { WORKOUT_TYPES } from '../types'
 import { formatDuration, formatPace } from '../hooks/useActivities'
 import { useLocale } from '../hooks/useLocale'
+import { SportIcon } from './SportIcon'
 
 interface ActivityLogProps {
   activities: Activity[]
@@ -22,21 +23,19 @@ const PAGE_SIZE = 16
 
 type DistanceFilter = 'all' | '10' | '20' | '40'
 
-function typeIcon(type: string): string {
-  const icons: Record<string, string> = {
-    Run: '🏃',
-    Ride: '🚴',
-    Hike: '🥾',
-    Walk: '🚶',
-    Swim: '🏊',
-    Workout: '💪',
-  }
-  return icons[type] ?? '📌'
-}
-
 function typeLabel(type: string, locale: string): string {
   const map: Record<string, { zh: string; en: string }> = {
-    Workout: { zh: '训练', en: 'Workout' },
+    Run:                           { zh: '跑步', en: 'Run' },
+    Ride:                          { zh: '骑行', en: 'Ride' },
+    Hike:                          { zh: '徒步', en: 'Hike' },
+    Walk:                          { zh: '步行', en: 'Walk' },
+    Swim:                          { zh: '游泳', en: 'Swim' },
+    WeightTraining:                { zh: '力量训练', en: 'Weight Training' },
+    Badminton:                     { zh: '羽毛球', en: 'Badminton' },
+    StairStepper:                  { zh: '踏步机', en: 'Stair-Stepper' },
+    Basketball:                    { zh: '篮球', en: 'Basketball' },
+    HighIntensityIntervalTraining: { zh: 'HIIT', en: 'HIIT' },
+    Elliptical:                    { zh: '椭圆机', en: 'Elliptical' },
   }
   return map[type]?.[locale as 'zh' | 'en'] ?? type
 }
@@ -50,7 +49,12 @@ function HeaderIcon({ kind }: { kind: 'date' | 'type' | 'name' | 'distance' | 'd
 
 function typeColor(type: string): string {
   const colors: Record<string, string> = {
-    Workout: '#c026d3',
+    WeightTraining:                '#f97316',
+    Badminton:                     '#ec4899',
+    StairStepper:                  '#3b82f6',
+    Basketball:                    '#f59e0b',
+    HighIntensityIntervalTraining: '#ef4444',
+    Elliptical:                    '#8b5cf6',
   }
   return colors[type] ?? 'var(--color-accent)'
 }
@@ -299,13 +303,15 @@ export function ActivityLog({ activities, years, year, setYear, selectedActivity
                     </span>
                   </div>
                 </td>
-                <td className="py-3">
+                <td className="py-3 whitespace-nowrap">
                   {isGym ? (
-                    <span className="text-xs font-medium px-1.5 py-0.5 rounded-full" style={{ backgroundColor: typeColor(a.type) + '22', color: typeColor(a.type) }}>
-                      {typeIcon(a.type)} {typeLabel(a.type, locale)}
+                    <span className="inline-flex items-center gap-1 text-xs font-medium px-1.5 py-0.5 rounded-full" style={{ backgroundColor: typeColor(a.type) + '22', color: typeColor(a.type) }}>
+                      <SportIcon type={a.type} className="w-3.5 h-3.5" /> {typeLabel(a.type, locale)}
                     </span>
                   ) : (
-                    <span className="text-[var(--color-muted)]">{typeIcon(a.type)} {a.type}</span>
+                    <span className="inline-flex items-center gap-1 text-[var(--color-muted)]">
+                      <SportIcon type={a.type} className="w-4 h-4" /> {typeLabel(a.type, locale)}
+                    </span>
                   )}
                 </td>
                 <td className="py-3">{a.name || (a.type === 'Run' ? t('run') : t('ride'))}</td>

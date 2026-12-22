@@ -5,6 +5,7 @@ import { WORKOUT_TYPES } from '../types'
 import { getAvailableYears, formatDistance, parseMovingTime, formatPace } from '../hooks/useActivities'
 import { useLocale } from '../hooks/useLocale'
 import { BrandingBar } from './BrandingBar'
+import { SportIcon } from './SportIcon'
 
 const MAX_VISIBLE_YEARS = 10
 
@@ -59,26 +60,20 @@ function getColorAll(typeRatio: number, displayType: string): string {
   return palette[level - 1] ?? palette[0]
 }
 
-function typeIcon(type: string): string {
-  const icons: Record<string, string> = {
-    Run: '🏃',
-    Ride: '🚴',
-    Hike: '🥾',
-    Walk: '🚶',
-    Swim: '🏊',
-  }
-  return icons[type] ?? '📌'
-}
-
 function typeLabel(type: string, locale: string): string {
   const map: Record<string, { zh: string; en: string }> = {
-    Run:      { zh: '跑步', en: 'Run' },
-    Ride:     { zh: '骑行', en: 'Ride' },
-    Hike:     { zh: '徒步', en: 'Hike' },
-    Walk:     { zh: '步行', en: 'Walk' },
-    Swim:     { zh: '游泳', en: 'Swim' },
-    Training: { zh: '训练', en: 'Training' },
-    Workout:  { zh: '综合训练', en: 'Workout' },
+    Run:                           { zh: '跑步', en: 'Run' },
+    Ride:                          { zh: '骑行', en: 'Ride' },
+    Hike:                          { zh: '徒步', en: 'Hike' },
+    Walk:                          { zh: '步行', en: 'Walk' },
+    Swim:                          { zh: '游泳', en: 'Swim' },
+    Training:                      { zh: '训练', en: 'Training' },
+    WeightTraining:                { zh: '力量训练', en: 'Weight Training' },
+    Badminton:                     { zh: '羽毛球', en: 'Badminton' },
+    StairStepper:                  { zh: '踏步机', en: 'Stair-Stepper' },
+    Basketball:                    { zh: '篮球', en: 'Basketball' },
+    HighIntensityIntervalTraining: { zh: 'HIIT', en: 'HIIT' },
+    Elliptical:                    { zh: '椭圆机', en: 'Elliptical' },
   }
   return map[type]?.[locale as 'zh' | 'en'] ?? type
 }
@@ -248,7 +243,12 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
   }, [activities, selectedYear, isGym])
 
   const gymTypeColors: Record<string, string> = {
-    Workout: '#c026d3',
+    WeightTraining:                '#f97316',
+    Badminton:                     '#ec4899',
+    StairStepper:                  '#3b82f6',
+    Basketball:                    '#f59e0b',
+    HighIntensityIntervalTraining: '#ef4444',
+    Elliptical:                    '#8b5cf6',
   }
 
   const heatmapTitle = filter === 'Run'  ? (locale === 'zh' ? '跑步热力图' : 'Run Heatmap')
@@ -492,7 +492,7 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
                   })
                   .map(([type, v]) => (
                     <span key={type} className="text-xs text-[var(--color-muted)]">
-                      · {typeIcon(type)} {(v.distance / 1000).toFixed(1)} km
+                      · <SportIcon type={type} className="w-3.5 h-3.5" /> {(v.distance / 1000).toFixed(1)} km
                     </span>
                   ))}
               </div>
@@ -597,7 +597,7 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
                 })
                 .map(([type, v]) => (
                   <span key={type} className="whitespace-nowrap">
-                    {typeIcon(type)} {(v.distance / 1000).toFixed(1)} km
+                    <SportIcon type={type} className="w-3.5 h-3.5" /> {(v.distance / 1000).toFixed(1)} km
                   </span>
                 ))}
             </div>
@@ -632,7 +632,7 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
                 })
                 .map(([type, v]) => (
                   <span key={type} className="whitespace-nowrap">
-                    {typeIcon(type)} {(v.distance / 1000).toFixed(1)} km
+                    <SportIcon type={type} className="w-3.5 h-3.5" /> {(v.distance / 1000).toFixed(1)} km
                   </span>
                 ))}
             </div>
@@ -728,7 +728,7 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
                 onClick={() => selectFromSelector(a)}
                 className="flex items-center gap-2 px-1.5 py-1 rounded text-left text-xs hover:bg-[var(--color-border)]/40 transition-colors"
               >
-                <span className="shrink-0">{typeIcon(a.type)}</span>
+                <span className="shrink-0"><SportIcon type={a.type} className="w-3.5 h-3.5" /></span>
                 <span className="flex-1 min-w-0 truncate text-[var(--color-text)]">{a.name}</span>
                 <span className="shrink-0 text-[10px] text-[var(--color-muted)] tabular-nums">
                   {(WORKOUT_TYPES as string[]).includes(a.type)

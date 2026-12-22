@@ -58,12 +58,17 @@ function TypeGlyph({ type, size = 18 }: { type: string; size?: number }) {
 
 function typeLabel(type: string, locale: string): string {
   const map: Record<string, { zh: string; en: string }> = {
-    Run: { zh: '跑步', en: 'Run' },
-    Ride: { zh: '骑行', en: 'Ride' },
-    Hike: { zh: '徒步', en: 'Hike' },
-    Walk: { zh: '步行', en: 'Walk' },
-    Swim: { zh: '游泳', en: 'Swim' },
-    Workout: { zh: '综合训练', en: 'Workout' },
+    Run:                           { zh: '跑步', en: 'Run' },
+    Ride:                          { zh: '骑行', en: 'Ride' },
+    Hike:                          { zh: '徒步', en: 'Hike' },
+    Walk:                          { zh: '步行', en: 'Walk' },
+    Swim:                          { zh: '游泳', en: 'Swim' },
+    WeightTraining:                { zh: '力量训练', en: 'Weight Training' },
+    Badminton:                     { zh: '羽毛球', en: 'Badminton' },
+    StairStepper:                  { zh: '踏步机', en: 'Stair-Stepper' },
+    Basketball:                    { zh: '篮球', en: 'Basketball' },
+    HighIntensityIntervalTraining: { zh: 'HIIT', en: 'HIIT' },
+    Elliptical:                    { zh: '椭圆机', en: 'Elliptical' },
   }
   return map[type]?.[locale as 'zh' | 'en'] ?? type
 }

@@ -26,14 +26,24 @@ function formatSecs(secs: number): string {
 
 function typeLabel(type: string, locale: string): string {
   const map: Record<string, { zh: string; en: string }> = {
-    Workout: { zh: '综合训练', en: 'Workout' },
+    WeightTraining:                { zh: '力量训练', en: 'Weight Training' },
+    Badminton:                     { zh: '羽毛球', en: 'Badminton' },
+    StairStepper:                  { zh: '踏步机', en: 'Stair-Stepper' },
+    Basketball:                    { zh: '篮球', en: 'Basketball' },
+    HighIntensityIntervalTraining: { zh: 'HIIT', en: 'HIIT' },
+    Elliptical:                    { zh: '椭圆机', en: 'Elliptical' },
   }
   return map[type]?.[locale as 'zh' | 'en'] ?? type
 }
 
 function typeColor(type: string): string {
   const colors: Record<string, string> = {
-    Workout: '#a855f7',
+    WeightTraining:                '#f97316',
+    Badminton:                     '#ec4899',
+    StairStepper:                  '#3b82f6',
+    Basketball:                    '#f59e0b',
+    HighIntensityIntervalTraining: '#ef4444',
+    Elliptical:                    '#8b5cf6',
   }
   return colors[type] ?? '#6b7280'
 }
