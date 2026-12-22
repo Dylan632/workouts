@@ -89,8 +89,8 @@ function GitHubAuthDropdown() {
           </p>
           <p className="text-xs text-[var(--color-muted)]">
             {locale === 'zh'
-              ? '需要对本 repo 有 Contents 读写权限'
-              : 'Needs Contents read/write access on this repo'}
+              ? '需选择本仓库并授予 Actions 读写权限（用于触发数据同步）'
+              : 'Select this repo and grant Actions read/write access (to trigger data sync)'}
           </p>
           <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener noreferrer"
             className="text-xs text-[var(--color-accent)] underline inline-block">

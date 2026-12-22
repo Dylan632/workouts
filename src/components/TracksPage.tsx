@@ -390,12 +390,9 @@ export function TracksPage({ activities, filter, onBack, onSelectActivity }: Tra
                   try {
                     const el = captureRef.current
                     el.classList.add('exporting')
-                    const prevOverflow = el.style.overflow
                     el.style.overflow = 'visible'
                     await new Promise(resolve => requestAnimationFrame(resolve))
                     const dataUrl = await toPng(el, { pixelRatio: 2, cacheBust: true })
-                    el.classList.remove('exporting')
-                    el.style.overflow = prevOverflow
                     const link = document.createElement('a')
                     const label = selectedYear ?? 'all'
                     link.download = `tracks-${label}.png`
@@ -404,6 +401,10 @@ export function TracksPage({ activities, filter, onBack, onSelectActivity }: Tra
                   } catch (err) {
                     console.error('Export failed:', err)
                   } finally {
+                    if (captureRef.current) {
+                      captureRef.current.classList.remove('exporting')
+                      captureRef.current.style.overflow = ''
+                    }
                     setExporting(false)
                   }
                 }}
@@ -457,7 +458,7 @@ export function TracksPage({ activities, filter, onBack, onSelectActivity }: Tra
           )}
 
           {/* Branding bar (export only) */}
-          <BrandingBar />
+          <BrandingBar className="mt-4 pt-3 border-t border-[var(--color-border)]" />
 
           {/* Legend + sort */}
           {!clustering && clusteredTracks.length > 0 && (

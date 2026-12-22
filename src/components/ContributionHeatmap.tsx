@@ -281,7 +281,6 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
 
       // Freeze animations
       el.classList.add('exporting')
-      const prevOverflow = el.style.overflow
       el.style.overflow = 'visible'
 
       // Wait a frame for styles to settle
@@ -297,10 +296,6 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
         cacheBust: true,
       })
 
-      // Restore
-      el.classList.remove('exporting')
-      el.style.overflow = prevOverflow
-
       // Show preview instead of downloading immediately
       setPreviewName(`heatmap-${selectedYear === 'all' ? 'all' : selectedYear}.png`)
       setCopyState('idle')
@@ -308,6 +303,10 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
     } catch (err) {
       console.error('Export failed:', err)
     } finally {
+      if (captureRef.current) {
+        captureRef.current.classList.remove('exporting')
+        captureRef.current.style.overflow = ''
+      }
       setExporting(false)
     }
   }
@@ -601,8 +600,8 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
                   </span>
                 ))}
             </div>
-            <div className="flex items-end justify-end gap-4 text-sm text-[var(--color-muted)] -mt-1">
-              <div className="mr-auto"><BrandingBar /></div>
+            <div className="flex items-end justify-end gap-4 text-sm text-[var(--color-muted)] mt-2">
+              <BrandingBar className="mr-auto" />
               <span className="font-mono flex items-center gap-1">
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 {allStats.count} {locale === 'zh' ? '次' : 'sessions'}
@@ -637,8 +636,8 @@ export function ContributionHeatmap({ activities, year: defaultYear, filter, onS
                 ))}
             </div>
           )}
-          <div className="flex items-end justify-end gap-4 text-sm text-[var(--color-muted)] -mt-1">
-            <div className="mr-auto"><BrandingBar /></div>
+          <div className={`flex items-end justify-end gap-4 text-sm text-[var(--color-muted)] ${isAll ? 'mt-2' : ''}`}>
+            <BrandingBar className="mr-auto" />
             <span className="font-mono flex items-center gap-1">
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
               {yearData[0].stats.count} {locale === 'zh' ? '次' : 'sessions'}
