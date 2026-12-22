@@ -74,7 +74,6 @@ def config(*keys):
 # add more type here
 WORKOUT_RAW_TYPES = (
     "WeightTraining",
-    "Workout",
     "Badminton",
     "StairStepper",
     "Basketball",
