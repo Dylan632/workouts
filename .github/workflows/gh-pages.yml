@@ -115,3 +115,41 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: pages-artifact
+
+      - name: Deploy root-path mirror to Aliyun
+        env:
+          VITE_MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
+          ALIYUN_HOST: ${{ secrets.ALIYUN_HOST }}
+          ALIYUN_USER: ${{ secrets.ALIYUN_USER }}
+          ALIYUN_PORT: ${{ secrets.ALIYUN_PORT }}
+          ALIYUN_DEPLOY_PATH: ${{ secrets.ALIYUN_DEPLOY_PATH }}
+          ALIYUN_SSH_KEY: ${{ secrets.ALIYUN_SSH_KEY }}
+        run: |
+          if [ -z "$ALIYUN_HOST" ] || [ -z "$ALIYUN_SSH_KEY" ]; then
+            echo "Aliyun mirror secrets not configured; skipping mirror deploy."
+            exit 0
+          fi
+
+          USER_NAME="${ALIYUN_USER:-root}"
+          SSH_PORT="${ALIYUN_PORT:-22}"
+          DEPLOY_PATH="${ALIYUN_DEPLOY_PATH:-/var/www/workouts}"
+
+          echo "Building root-path bundle for Aliyun mirror..."
+          PATH_PREFIX="" pnpm build
+
+          mkdir -p ~/.ssh
+          KEY_FILE="$HOME/.ssh/aliyun_deploy_key"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          printf '%s\n' "$ALIYUN_SSH_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          SSH_OPTS="-i $KEY_FILE -p $SSH_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=15"
+          ssh $SSH_OPTS "$USER_NAME@$ALIYUN_HOST" "mkdir -p '$DEPLOY_PATH'"
+
+          if ssh $SSH_OPTS "$USER_NAME@$ALIYUN_HOST" "command -v rsync >/dev/null 2>&1"; then
+            rsync -az --delete -e "ssh $SSH_OPTS" ./dist/ "$USER_NAME@$ALIYUN_HOST:$DEPLOY_PATH/"
+          else
+            tar -C dist -czf - . | ssh $SSH_OPTS "$USER_NAME@$ALIYUN_HOST" \
+              "rm -rf '${DEPLOY_PATH}.new' && mkdir -p '${DEPLOY_PATH}.new' && tar -xzf - -C '${DEPLOY_PATH}.new' && rm -rf '${DEPLOY_PATH}.old' && mv '$DEPLOY_PATH' '${DEPLOY_PATH}.old' && mv '${DEPLOY_PATH}.new' '$DEPLOY_PATH' && rm -rf '${DEPLOY_PATH}.old'"
+          fi
+          echo "Aliyun mirror deployed to $DEPLOY_PATH."
