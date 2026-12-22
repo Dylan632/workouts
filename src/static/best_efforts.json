@@ -1,12 +1,12 @@
 {
   "source": "strava",
-  "updated_at": "2026-12-22T04:19:39Z",
+  "updated_at": "2026-12-22T04:44:38Z",
   "efforts": {
     "5K": {
       "label": "5K",
-      "time": "25:22",
-      "seconds": 1522,
-      "activity_id": 14678768220
+      "time": "25:36",
+      "seconds": 1536,
+      "activity_id": 14750740309
     },
     "10K": {
       "label": "10K",
