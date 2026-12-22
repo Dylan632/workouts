@@ -473,18 +473,55 @@ def _parse_strava_duration(text):
     return None
 
 
+def _extract_run_sidebar_block(html):
+    """Return the HTML block for the Run tab inside profile_sidebar_comparison."""
+    tab_match = re.search(
+        r"<button[^>]*sport-(\d+)-tab[^>]*title=[\x27\x22]Run[\x27\x22]",
+        html,
+        re.IGNORECASE,
+    )
+    if not tab_match:
+        tab_match = re.search(
+            r"<button[^>]*sport-(\d+)-tab[^>]*>.*?icon-run.*?</button>",
+            html,
+            re.IGNORECASE | re.DOTALL,
+        )
+    if not tab_match:
+        return None
+    sport_idx = tab_match.group(1)
+
+    div_pattern = re.compile(
+        r"<div[^>]*class=[\x27\x22][^\x27\x22]*"
+        r"\bsport-(\d+)\b[^\x27\x22]*[\x27\x22][^>]*>",
+        re.IGNORECASE,
+    )
+    div_matches = list(div_pattern.finditer(html))
+    for i, match in enumerate(div_matches):
+        if match.group(1) == sport_idx:
+            start = match.start()
+            if i + 1 < len(div_matches):
+                end = div_matches[i + 1].start()
+            else:
+                end = len(html)
+            return html[start:end]
+    return None
+
+
 def _parse_best_efforts_html(html):
     """Extract Strava official Run Best Efforts from profile sidebar HTML."""
-    section_idx = html.find("definition-best-efforts")
+    run_block = _extract_run_sidebar_block(html)
+    if not run_block:
+        return None
+    section_idx = run_block.find("definition-best-efforts")
     if section_idx < 0:
-        section_idx = html.find("Best Efforts")
+        section_idx = run_block.find("Best Efforts")
     if section_idx < 0:
         return None
-    end_idx = html.find("</tbody>", section_idx)
+    end_idx = run_block.find("</tbody>", section_idx)
     if end_idx > section_idx:
-        section = html[section_idx:end_idx]
+        section = run_block[section_idx:end_idx]
     else:
-        section = html[section_idx:]
+        section = run_block[section_idx:]
 
     efforts = {k: None for k in BEST_EFFORT_KEYS}
     row_pattern = re.compile(
