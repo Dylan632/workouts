@@ -3,6 +3,7 @@ import type { Activity, BestEffortKey, BestEffortsData } from '../types'
 import { parseMovingTime } from '../hooks/useActivities'
 import { useLocale } from '../hooks/useLocale'
 import rawBestEfforts from '../static/best_efforts.json'
+import { SportIcon } from './SportIcon'
 
 const STORAGE_KEY = 'highlight_pinned_ids'
 
@@ -56,11 +57,6 @@ function fmtPace(a: Activity): string {
 function fmtDate(a: Activity, locale: string): string {
   const d = new Date(a.start_date_local)
   return d.toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-}
-
-function typeIcon(type: string): string {
-  const icons: Record<string, string> = { Run: '🏃', Ride: '🚴', Hike: '🥾', Walk: '🚶', Swim: '🏊' }
-  return icons[type] ?? '📌'
 }
 
 // Build automatic milestone highlights from the given activity set.
@@ -240,7 +236,7 @@ export function HighlightActivities({ activities, onSelect, selectedActivity }: 
           </div>
         )}
         <div className="flex items-start gap-1.5">
-          <span className="text-sm leading-none mt-0.5">{typeIcon(a.type)}</span>
+          <SportIcon type={a.type} className="w-4 h-4 shrink-0 mt-0.5" />
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold truncate text-[var(--color-text)]">{a.name}</p>
             <p className="text-[10px] text-[var(--color-muted)] mt-0.5 flex items-center gap-1.5 flex-wrap">
@@ -302,7 +298,7 @@ export function HighlightActivities({ activities, onSelect, selectedActivity }: 
                   onClick={() => togglePin(a)}
                   className="w-full flex items-center gap-1.5 px-1.5 py-1 rounded text-left text-[11px] hover:bg-[var(--color-border)]/50 transition-colors"
                 >
-                  <span className="shrink-0">{typeIcon(a.type)}</span>
+                  <SportIcon type={a.type} className="w-3.5 h-3.5 shrink-0" />
                   <span className="flex-1 min-w-0 truncate text-[var(--color-text)]">{a.name}</span>
                   <span className="shrink-0 text-[10px] text-[var(--color-muted)] tabular-nums">
                     {a.distance > 0 ? `${(a.distance / 1000).toFixed(1)} km` : `${Math.round(parseMovingTime(a.moving_time) / 60)}min`}

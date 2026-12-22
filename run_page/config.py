@@ -32,26 +32,6 @@ UTC_TIMEZONE = "UTC"
 start_point = namedtuple("start_point", "lat lon")
 run_map = namedtuple("polyline", "summary_polyline")
 
-TYPE_DICT = {
-    "running": "Run",
-    "RUN": "Run",
-    "Run": "Run",
-    "cycling": "Ride",
-    "CYCLING": "Ride",
-    "Ride": "Ride",
-    "indoor_cycling": "Indoor Ride",
-    "walking": "Walk",
-    "hiking": "Hike",
-    "Walk": "Walk",
-    "Hike": "Hike",
-    "Swim": "Swim",
-    "rowing": "Rowing",
-    "RoadTrip": "RoadTrip",
-    "flight": "Flight",
-}
-
-MAPPING_TYPE = ["Hike", "Walk", "Ride", "Rowing", "Run", "Swim", "RoadTrip"]
-
 
 try:
     with open("config.yaml") as f:

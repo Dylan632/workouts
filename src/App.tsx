@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import './index.css'
 import type { Activity, SportFilter } from './types'
 import { useFilteredActivities, getAvailableYears, extractProvince } from './hooks/useActivities'
@@ -9,15 +9,16 @@ import { Header } from './components/Header'
 import { StatsCards } from './components/StatsCards'
 import { ContributionHeatmap } from './components/ContributionHeatmap'
 import { ActivityLog } from './components/ActivityLog'
-import { RouteMap } from './components/RouteMap'
 import { CalendarWidget } from './components/CalendarWidget'
 import { ProfileCard } from './components/ProfileCard'
 import { PersonalBest } from './components/PersonalBest'
-import { TracksPage } from './components/TracksPage'
-import { MarathonPage } from './components/MarathonPage'
 import { ChinaMap } from './components/ChinaMap'
 import rawActivities from './static/activities.json'
 import { REPO_URL } from './config'
+
+const RouteMap = lazy(() => import('./components/RouteMap').then(m => ({ default: m.RouteMap })))
+const TracksPage = lazy(() => import('./components/TracksPage').then(m => ({ default: m.TracksPage })))
+const MarathonPage = lazy(() => import('./components/MarathonPage').then(m => ({ default: m.MarathonPage })))
 
 const activities = rawActivities as Activity[]
 
@@ -65,19 +66,23 @@ export default function App() {
       />
 
       {page === 'tracks' ? (
-        <TracksPage
-          activities={filtered}
-          filter={filter}
-          onSelectActivity={setSelectedActivity}
-          onBack={() => setPage('home')}
-        />
+        <Suspense fallback={<div className="max-w-[1400px] mx-auto px-6 py-12 text-center text-sm text-[var(--color-muted)]">Loading...</div>}>
+          <TracksPage
+            activities={filtered}
+            filter={filter}
+            onSelectActivity={setSelectedActivity}
+            onBack={() => setPage('home')}
+          />
+        </Suspense>
       ) : page === 'marathon' ? (
-        <MarathonPage
-          activities={activities}
-          dark={dark}
-          onSelectActivity={setSelectedActivity}
-          onBack={() => setPage('home')}
-        />
+        <Suspense fallback={<div className="max-w-[1400px] mx-auto px-6 py-12 text-center text-sm text-[var(--color-muted)]">Loading...</div>}>
+          <MarathonPage
+            activities={activities}
+            dark={dark}
+            onSelectActivity={setSelectedActivity}
+            onBack={() => setPage('home')}
+          />
+        </Suspense>
       ) : (
       <main className="max-w-[1400px] mx-auto px-6 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_380px] gap-6 items-start">
@@ -105,12 +110,14 @@ export default function App() {
               activities={filtered}
               onSelectActivity={setSelectedActivity}
             />
-            <RouteMap
-              activities={provinceFiltered}
-              selectedActivity={selectedActivity}
-              dark={dark}
-              onClearSelection={() => setSelectedActivity(null)}
-            />
+            <Suspense fallback={<div className="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl h-[300px] animate-pulse" />}>
+              <RouteMap
+                activities={provinceFiltered}
+                selectedActivity={selectedActivity}
+                dark={dark}
+                onClearSelection={() => setSelectedActivity(null)}
+              />
+            </Suspense>
             <PersonalBest activities={activities} onSelectActivity={setSelectedActivity} />
             <ChinaMap
               activities={filtered}

@@ -4,7 +4,7 @@ import type { Activity, SportFilter } from '../types'
 import { WORKOUT_TYPES } from '../types'
 import { useLocale } from '../hooks/useLocale'
 import { useGitHubAuthContext } from '../hooks/useGitHubAuthContext'
-import { formatDistance, parseMovingTime, extractProvince } from '../hooks/useActivities'
+import { formatDistance, formatDuration, parseMovingTime, extractProvince } from '../hooks/useActivities'
 import { REPO_OWNER, REPO_NAME } from '../config'
 import { SportIcon } from './SportIcon'
 
@@ -69,9 +69,15 @@ export function ProfileCard({ activities, filter = 'all' }: ProfileCardProps) {
         const d = JSON.parse(loc.replace(/'/g, '"').replace(/None/g, 'null'))
         if (d.country) countries.add(d.country)
       } catch { /* ignore */ }
-    } else if (loc.includes('泰国')) { countries.add('泰国')
-    } else if (loc.includes('日本')) { countries.add('日本')
-    } else { countries.add('中国') }
+    } else {
+      const parts = loc.split(',').map((s) => s.trim()).filter(Boolean)
+      const last = parts[parts.length - 1]
+      if (last && !/^\d+$/.test(last)) {
+        countries.add(last)
+      } else {
+        countries.add('中国')
+      }
+    }
     const p = extractProvince(loc)
     if (p) provinces.add(p)
   }
@@ -269,7 +275,14 @@ export function ProfileCard({ activities, filter = 'all' }: ProfileCardProps) {
           <p className="text-sm font-medium">
             <SportIcon type={latest.type} className="w-4 h-4 mr-1" />
             {latest.name || (latest.type === 'Run' ? 'Run' : 'Ride')}
-            <span className="text-[var(--color-muted)] font-normal"> · {formatDistance(latest.distance)} km · {formatDate(latest.start_date_local)}</span>
+            <span className="text-[var(--color-muted)] font-normal">
+              {' · '}
+              {latest.distance > 0
+                ? `${(latest.distance / 1000).toFixed(1)} km`
+                : formatDuration(latest.moving_time)}
+              {' · '}
+              {formatDate(latest.start_date_local)}
+            </span>
           </p>
         </div>
       )}

@@ -13,4 +13,17 @@ export default defineConfig({
       '@config': path.resolve(__dirname, 'config.yml'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/mapbox-gl')) return 'mapbox-gl'
+          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) {
+            return 'react-vendor'
+          }
+          if (id.includes('src/static/activities.json')) return 'activities-data'
+        },
+      },
+    },
+  },
 })
