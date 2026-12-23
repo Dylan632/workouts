@@ -19,8 +19,8 @@ interface MarathonPageProps {
 // Long-distance milestone thresholds (km) per sport type.
 const THRESHOLDS: { type: string; km: number; zh: string; en: string; color: string }[] = [
   { type: 'Run', km: 21, zh: '跑步 21km+', en: 'Run 21km+', color: '#f97316' },
-  { type: 'Ride', km: 40, zh: '骑行 40km+', en: 'Ride 40km+', color: '#3b82f6' },
-  { type: 'Hike', km: 10, zh: '徒步 10km+', en: 'Hike 10km+', color: '#22c55e' },
+  { type: 'Ride', km: 30, zh: '骑行 30km+', en: 'Ride 30km+', color: '#3b82f6' },
+  { type: 'Hike', km: 8, zh: '徒步 8km+', en: 'Hike 8km+', color: '#22c55e' },
 ]
 
 function typeColor(type: string): string {
