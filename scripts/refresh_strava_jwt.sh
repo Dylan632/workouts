@@ -35,9 +35,10 @@ if [[ -z "$JWT" ]]; then
   fi
 fi
 
-# Basic sanity: a JWT has three dot-separated segments.
-if [[ "$JWT" != *.*.* ]] || [[ "$JWT" == *" "* ]]; then
-  echo "ERROR: that does not look like a JWT (expected header.payload.signature)." >&2
+# Basic sanity: accept either a 3-part JWT (strava_remember_token) or a
+# _strava4_session cookie (non-empty token without whitespace).
+if [[ ${#JWT} -lt 16 ]] || [[ "$JWT" == *" "* ]]; then
+  echo "ERROR: invalid token (expected strava_remember_token JWT or _strava4_session cookie)." >&2
   exit 1
 fi
 

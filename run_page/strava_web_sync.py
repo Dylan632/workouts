@@ -344,10 +344,45 @@ def _fetch_streams(client, aid):
     return {}, False
 
 
+def _is_jwt(token):
+    return token.count(".") == 2 and token.startswith("eyJ")
+
+
+class _SessionWebClient:
+    """Minimal Strava web client backed by a _strava4_session cookie."""
+
+    def __init__(self, session_cookie):
+        self._session = requests.Session()
+        self._session.headers.update({"User-Agent": STREAM_HEADERS["user-agent"]})
+        self._session.cookies.set(
+            "_strava4_session",
+            session_cookie,
+            domain=".strava.com",
+            path="/",
+        )
+        resp = self._session.get(TRAINING_PAGE_URL, allow_redirects=True, timeout=30)
+        if resp.status_code != 200 or "/login" in resp.url:
+            raise RuntimeError(
+                "Strava _strava4_session cookie is invalid or expired; "
+                "please refresh STRAVA_JWT."
+            )
+        csrf_match = re.search(r'name="csrf-token"[^>]*content="([^"]+)"', resp.text)
+        if not csrf_match:
+            csrf_match = re.search(
+                r'content="([^"]+)"[^>]*name="csrf-token"', resp.text
+            )
+        self.csrf = {"authenticity_token": csrf_match.group(1)} if csrf_match else {}
+
+
 def run_strava_web_sync(jwt, days=7, only_run=False):
-    _check_jwt(jwt)
-    client = WebClient(jwt=jwt)
-    print("Web login ok")
+    token = (jwt or "").strip()
+    if _is_jwt(token):
+        _check_jwt(token)
+        client = WebClient(jwt=token)
+        print("Web login ok")
+    else:
+        client = _SessionWebClient(token)
+        print("Web login ok (_strava4_session)")
 
     session = init_db(SQL_FILE)
     cutoff = time.time() - days * 86400

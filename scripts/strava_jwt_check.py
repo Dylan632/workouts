@@ -18,6 +18,11 @@ import os
 import sys
 
 
+def is_jwt(token):
+    """Return True if token looks like a 3-segment JWT."""
+    return token.count(".") == 2 and token.startswith("eyJ")
+
+
 def decode_jwt(jwt):
     """Return the payload dict of a JWT, or None if undecodable."""
     try:
@@ -58,6 +63,19 @@ def main():
             file=sys.stderr,
         )
         return 2
+
+    jwt = jwt.strip()
+    if not is_jwt(jwt):
+        if len(jwt) >= 16 and " " not in jwt:
+            if machine_mode:
+                print("999.0")
+                return 0
+            print(
+                "Token type:           _strava4_session "
+                "(session cookie, no JWT expiry)"
+            )
+            print("STATUS: OK (validated at sync time)")
+            return 0
 
     remaining = days_left(jwt)
     if remaining is None:
