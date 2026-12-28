@@ -8062,5 +8062,21 @@
 "elevation_gain": 0.0,
 "source": "strava",
 "streak": 1
+},
+{
+"run_id": 21473032829,
+"name": "Evening Run",
+"distance": 10090.0,
+"moving_time": "1:24:27",
+"type": "Run",
+"start_date": "2026-12-26T11:07:01+0000",
+"start_date_local": "2026-12-26 19:07:01",
+"location_country": "\u73af\u6e56\u8def, \u7384\u6b66\u95e8\u8857\u9053, \u7384\u6b66\u533a, \u5357\u4eac\u5e02, \u6c5f\u82cf\u7701, 210008, \u4e2d\u56fd",
+"summary_polyline": "qqubEir`tUGaAJgDLcACw@Vo@@UOiAjB}Oj@oH@wDg@}AYeDByBb@oCLgCn@cDTo@t@cAPg@fCsCbDmBXa@z@}EAYc@i@aAa@qK{CqBYg@?gBZiAl@gBhBkCfFsBzAs@LWWmAKq@Uc@Hk@[a@C[NyA~Au@b@wGf@gDfB}Bp@aAdAm@jByAv@cAv@uBC]H}A`AqAd@a@f@[PaBXa@`@e@R]f@uAV}@x@oA\\u@p@JhB`@x@hB~AR`@@p@Ub@a@NwBJm@Vy@hDa@bAcAGeAa@yA{AmB{C]K_@RmClCg@t@{@l@i@l@cEdCw@dAyC`GgBxBi@|A[jDqArD[pA{@`A_A\\yA`BcAbCcDnG]`AKxAAbBJnBVnBf@fBzDdK\\fEGtBFdBJj@t@jAv@TtSv@|AEhEg@dBCjAHvAYxACp@O|As@pBWdFWnCa@zMq@jBUnABp@PxCGfSwCbAB^QTe@FuF\\yENkG\\{DjAaCbGkF~E_GBw@W}ANsBRkAJuB^SLNAvAUjC",
+"average_heartrate": 152.8935750886874,
+"average_speed": 1.9913163607657391,
+"elevation_gain": 29.0,
+"source": "strava",
+"streak": 1
 }
 ]
