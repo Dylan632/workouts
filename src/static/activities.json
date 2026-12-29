@@ -8078,5 +8078,21 @@
 "elevation_gain": 29.0,
 "source": "strava",
 "streak": 1
+},
+{
+"run_id": 21495482438,
+"name": "Evening Run",
+"distance": 2020.32,
+"moving_time": "0:16:35",
+"type": "Run",
+"start_date": "2026-12-28T11:28:39+0000",
+"start_date_local": "2026-12-28 19:28:39",
+"location_country": "\u4f53\u80b2\u9986\u8def, \u65b0\u8857\u53e3\u8857\u9053, \u7384\u6b66\u533a, \u5357\u4eac\u5e02, \u6c5f\u82cf\u7701, 210008, \u4e2d\u56fd",
+"summary_polyline": "}ktbEaq_tUz@LXQPsAEmAUOaCOa@FURObBJ^\\NdDOZYNw@A[S]gDUc@ROd@EnAP`@p@RzA?b@PXILc@DaBUi@sCQu@JO^BvADZZVtCDTGTc@BeBMUe@UeBC}@NUf@?zALVVLpDIVeA?}@WW]EcCGWHWh@CfARd@j@R",
+"average_heartrate": 148.98308457711443,
+"average_speed": 2.030472361809045,
+"elevation_gain": 19.0,
+"source": "strava",
+"streak": 1
 }
 ]
